@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#EC4A17;--accent-d:color-mix(in srgb,#EC4A17 72%,#000);--on-accent:#121211;--bg:#ECEAE5;--ink:#121211;--muted:#57554F;--line:rgba(18,18,17,.2);--px:40px}
+:root{--accent:#EC4A17;--accent-d:color-mix(in srgb,#EC4A17 72%,#000);--on-accent:#121211;--bg:#ECEAE5;--ink:#121211;--muted:#57554F;--line:rgba(18,18,17,.2);--px:max(40px,calc((100vw - 1640px)/2 + 40px))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Archivo',Arial,sans-serif;font-stretch:100%;-webkit-text-size-adjust:100%}
@@ -79,7 +79,7 @@ nav.main{display:flex;flex-wrap:wrap;gap:0 28px}
 /* proyectos */
 #trabajo{padding:104px 0 88px}
 #trabajo .hd{padding:0 var(--px)}
-.pstrip{display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,560px);grid-template-rows:repeat(5,auto);gap:20px 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--px);padding:48px var(--px) 24px}
+.pstrip{display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,minmax(420px,1fr));grid-template-rows:repeat(5,auto);gap:20px 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--px);padding:48px var(--px) 24px}
 .pcard{grid-row:span 5;display:grid;grid-template-rows:subgrid;scroll-snap-align:start;min-width:0}
 .pcard .vpanel{aspect-ratio:14/9}
 .pcard .tag{color:var(--accent-d)}
@@ -90,10 +90,11 @@ nav.main{display:flex;flex-wrap:wrap;gap:0 28px}
 .pcard dd{font-size:14px;line-height:1.5}
 
 /* instagram */
-.igSec{display:flex;flex-wrap:wrap;gap:48px}
-.igL{flex:1 1 360px;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
-.igL .srf{font-size:34px;line-height:1.1}
-.igGrid{flex:2 1 640px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+.igSec{display:block}
+.igL{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.igSub{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.igSub .srf{font-size:34px;line-height:1.1}
+.igGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:48px}
 .igTile{position:relative;display:block;aspect-ratio:1/1;border-radius:2px;overflow:hidden;background:#D9D6CF}
 .igTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .igTile:hover{opacity:1}
@@ -159,6 +160,7 @@ dialog#lb::backdrop{background:rgba(18,18,17,.88)}
 /* tablet / mobile */
 @media (max-width:900px){
   :root{--px:24px}
+  .igGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .heroTx{max-width:100%}
   .heroBar{display:none}
   .heroTx .srf{font-size:38px}
@@ -196,10 +198,9 @@ dialog#lb::backdrop{background:rgba(18,18,17,.88)}
   .pcard h3{font-size:40px}
   .pcard dl{grid-template-columns:1fr;gap:4px;padding-top:14px}
   .pcard dd{margin-bottom:8px}
-  .igSec{flex-direction:column;gap:28px}
-  .igL{gap:16px;flex:0 0 auto}
-  .igL .srf{font-size:28px}
-  .igGrid{flex:0 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .igL{gap:16px}
+  .igSub .srf{font-size:28px}
+  .igGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px}
   .mgrid{grid-template-columns:1fr;gap:36px;margin-top:32px}
   .mgrid article{gap:12px}
   .mgrid .vpanel{aspect-ratio:16/10}
@@ -339,8 +340,10 @@ dialog#lb::backdrop{background:rgba(18,18,17,.88)}
 <section id="instagram" class="sec igSec">
   <div class="igL">
     <h2 class="dsp big">Instagram</h2>
-    <p class="srf"><span class="es">Mi contenido personal.</span><span class="en">My personal content.</span></p>
-    <a class="mono ulink" href="https://www.instagram.com/juancam.fm/" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center">@juancam.fm ↗</a>
+    <div class="igSub">
+      <p class="srf"><span class="es">Mi contenido personal.</span><span class="en">My personal content.</span></p>
+      <a class="mono ulink" href="https://www.instagram.com/juancam.fm/" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center">@juancam.fm ↗</a>
+    </div>
   </div>
   <div class="igGrid" id="igGrid" aria-live="polite"></div>
 </section>
