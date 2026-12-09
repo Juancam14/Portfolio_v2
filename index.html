@@ -1,551 +1,672 @@
-<!doctype html>
-<html lang="es" data-lang="es">
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-palette="oscura" data-projects="zoom">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juan Camilo Antolinez M. — Productor audiovisual junior</title>
-<meta name="description" content="Portafolio de Juan Camilo Antolinez M., productor audiovisual junior: videografía, edición y posproducción. / Portfolio of Juan Camilo Antolinez M., junior audiovisual producer: videography, editing and post-production.">
-<meta property="og:title" content="Juan Camilo Antolinez M. — Productor audiovisual junior">
-<meta property="og:description" content="Videografía, edición y posproducción.">
-<meta property="og:image" content="images/boda.jpg">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#ECEAE5">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EC4A17'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' text-anchor='middle' fill='%23121211'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--accent:#EC4A17;--accent-d:color-mix(in srgb,#EC4A17 72%,#000);--on-accent:#121211;--bg:#ECEAE5;--ink:#121211;--muted:#57554F;--line:rgba(18,18,17,.2);--px:max(40px,calc((100vw - 1640px)/2 + 40px))}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Archivo',Arial,sans-serif;font-stretch:100%;-webkit-text-size-adjust:100%}
-a{color:inherit}
-a:hover{opacity:.62}
-a.nohov:hover{opacity:1}
-img{display:block}
-h1,h2,h3,p,dl,dd{margin:0}
-.dsp{font-family:'Archivo','Arial Narrow',Impact,sans-serif;font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;line-height:.9;margin:0}
-.srf{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
-.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
-[data-lang="es"] .en{display:none !important}
-[data-lang="en"] .es{display:none !important}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:10}
-.skip:focus{left:8px}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juan Camilo Antolinez — Portfolio</title>
+  <meta name="description" content="Portfolio of Juan Camilo Antolinez M., junior audiovisual producer: videography, editing and post-production.">
+  <meta name="theme-color" content="#201F29">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261209e">
 
-/* header */
-header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding:12px var(--px);border-bottom:1px solid var(--line)}
-.navl{text-decoration:none;min-height:44px;display:flex;align-items:center}
-nav.main{display:flex;flex-wrap:wrap;gap:0 28px}
-.langs{display:flex;gap:8px}
-.lb{appearance:none;background:transparent;border:1px solid rgba(18,18,17,.4);color:var(--ink);padding:0 14px;min-height:44px;min-width:48px;cursor:pointer;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:.06em}
-.lb[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  <!-- Paleta: de momento fija en OSCURA (data-palette="oscura" en <html>). Se borra la clave antigua del selector que ya no existe -->
+  <script>
+    (function () { try { localStorage.removeItem('palette'); } catch (e) {} })();
+  </script>
 
-/* video panels */
-.vpanel{position:relative;display:block;overflow:hidden;border-radius:2px;background:#161615;text-decoration:none}
-.vpanel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vpill{position:absolute;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;background:var(--bg);color:var(--ink);border-radius:2px}
-.vpanel:hover .vpill{background:var(--accent);color:var(--on-accent)}
-.ulink{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  <!-- SELECTOR DE VISTA DE PROYECTOS — TEMPORAL, quitar al elegir: la web abre siempre en Zoom; solo ?projects=lista fuerza Lista (ya no se restaura
+       la elección anterior: se borra la clave antigua de localStorage), antes del primer pintado -->
+  <script>
+    (function () {
+      var v = 'zoom';
+      try { var q = new URLSearchParams(location.search).get('projects'); if (q === 'zoom' || q === 'lista') v = q; } catch (e) {}
+      try { localStorage.removeItem('projects'); } catch (e) {}
+      document.documentElement.setAttribute('data-projects', v);
+    })();
+  </script>
 
-/* hero */
-.hero{container-type:inline-size;padding:20px var(--px) 0}
-.hero h1{font-size:8.6cqw;margin:18px 0 0;white-space:nowrap;color:var(--accent)}
-.hero h1 span{display:inline}
-.heroT{position:relative;margin-top:22px}
-.heroBar{position:absolute;right:0;top:-4px;width:34%;height:210px;background:var(--accent)}
-.heroTx{position:relative;display:flex;flex-direction:column;gap:12px;max-width:58%}
-.heroTx .srf{font-size:46px;line-height:1}
-.heroTx p:last-child{font-size:15px;line-height:1.5;color:var(--muted)}
-.heroVid{height:500px;margin-top:28px;z-index:1}
-.feat{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:20px 40px;padding:20px 0 32px}
-.feat .lab{flex:0 0 120px}
-.feat h2{flex:1 1 260px;font-size:38px}
-.feat p{flex:1 1 360px;font-size:15px;line-height:1.55;max-width:460px}
-.reels{padding:8px 0 48px}
-.reelGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin-top:16px}
-.reel{display:flex;gap:16px;border:1px solid var(--line);border-radius:2px;padding:12px;text-decoration:none}
-.reel:hover{border-color:var(--ink)}
-.reelTh{position:relative;flex:0 0 96px;aspect-ratio:9/16;border-radius:2px;overflow:hidden;background:#D9D6CF}
-.reelTh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.playc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.reelT{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:4px 0}
-.reelT .dsp{font-size:26px}
+  <!-- Tipografía: se usa SF Pro del sistema en Apple (no se aloja) e Inter Tight (Google Fonts) en el resto. Con canvas se detecta si el sistema resuelve
+       de verdad la fuente de Apple (si el ancho con la pila de Apple difiere del de la fuente genérica, hay SF) y se pone html.has-sf; el JS lo usa
+       para esperar a Inter Tight solo cuando hace falta (el título del hero se mide con la fuente final). El tamaño del título no depende de esta
+       clase: un único --name-fit sirve para las dos fuentes. Antes del primer pintado. También se borra la clave antigua 'font' de la vista previa. -->
+  <script>
+    (function () {
+      try {
+        var ctx = document.createElement('canvas').getContext('2d');
+        var w = function (stack) { ctx.font = '800 100px ' + stack; return ctx.measureText('mi portfolio Wgjy').width; };
+        var apple = '-apple-system, BlinkMacSystemFont, "SF Pro Display", ';
+        if (w(apple + 'serif') !== w('serif') && w(apple + 'sans-serif') !== w('sans-serif')) document.documentElement.classList.add('has-sf');
+      } catch (e) {}
+      try { localStorage.removeItem('font'); } catch (e) {}
+    })();
+  </script>
 
-/* sections */
-.sec{border-top:1px solid var(--line);padding:96px var(--px)}
-.sec h2.big{font-size:104px;margin-top:14px}
-
-/* proyectos */
-#trabajo{padding:104px 0 88px}
-#trabajo .hd{padding:0 var(--px)}
-.pstrip{display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,minmax(420px,1fr));grid-template-rows:repeat(5,auto);gap:20px 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--px);padding:48px var(--px) 24px}
-.pcard{grid-row:span 5;display:grid;grid-template-rows:subgrid;scroll-snap-align:start;min-width:0}
-.pcard .vpanel{aspect-ratio:14/9}
-.pcard .tag{color:var(--accent-d)}
-.pcard h3{font-size:52px}
-.pcard p{font-size:15px;line-height:1.6;max-width:520px}
-.pcard dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;border-top:1px solid var(--line);padding-top:16px}
-.pcard dt{color:var(--muted)}
-.pcard dd{font-size:14px;line-height:1.5}
-
-/* instagram */
-.igSec{display:block}
-.igL{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
-.igSub{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
-.igSub .srf{font-size:34px;line-height:1.1}
-.igGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:48px}
-.igTile{position:relative;display:block;aspect-ratio:1/1;border-radius:2px;overflow:hidden;background:#D9D6CF}
-.igTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.igTile:hover{opacity:1}
-.igTile:hover img{transform:scale(1.04)}
-.igBadge{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;background:rgba(236,234,229,.92);display:flex;align-items:center;justify-content:center}
-.igNote{grid-column:1/-1;color:var(--muted)}
-
-/* mas trabajos */
-.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:40px 24px;margin-top:48px}
-.mgrid article{display:flex;flex-direction:column;gap:14px}
-.mgrid .vpanel{aspect-ratio:4/3}
-.mgrid h3{font-size:30px}
-.mgrid p{font-size:15px;line-height:1.6;max-width:520px}
-
-/* sobre mi */
-.abWrap{display:flex;flex-wrap:wrap;gap:56px;margin-top:56px;align-items:flex-start}
-.abPic{flex:1 1 380px;max-width:480px}
-.abPhoto{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:2px;background:#D9D6CF}
-.abPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:41% 58%;transform:scale(1.8);transform-origin:41% 53%}
-.abMain{flex:2 1 640px;display:flex;flex-direction:column;gap:56px}
-.abMain .lead{font-size:44px;line-height:1.08}
-.abMain .body{font-size:17px;line-height:1.65;max-width:640px}
-.lbl{color:var(--muted);padding-bottom:14px}
-.phil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;border-top:1px solid var(--ink);padding-top:20px}
-.phil>div{display:flex;flex-direction:column;gap:10px}
-.phil h3{font-size:30px}
-.phil p{font-size:14px;line-height:1.55}
-.row{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
-.row.first{border-top-color:var(--ink)}
-.row .t{font-size:17px;font-weight:600}
-.row .s{font-size:14px;line-height:1.5;color:var(--muted);margin-top:4px}
-.exTop{border-top:1px solid var(--ink);padding:28px 0 32px;display:flex;flex-direction:column;gap:14px}
-.exTop h3{font-size:44px}
-.exTop p{font-size:16px;line-height:1.6;max-width:600px}
-.exList{border-bottom:1px solid var(--line)}
-.ig-note{margin:28px 0 0;font-size:26px;line-height:1.2;max-width:600px}
-.tools{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--ink);align-items:baseline}
-.tools span:last-child{font-size:17px;line-height:1.5}
-.toolsWrap{display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
-
-/* contacto */
-.contact{container-type:inline-size;background:var(--accent);color:var(--on-accent);padding:104px var(--px) 32px}
-.contact h2{font-size:16cqw;margin-top:20px}
-.cRow{display:flex;flex-wrap:wrap;gap:40px 64px;margin-top:64px;align-items:flex-start}
-.cMail{flex:1 1 420px;display:flex;flex-direction:column;gap:14px}
-.cMail a{font-size:52px;text-transform:none;text-decoration:none;word-break:break-word}
-.cIg{flex:0 1 220px;display:flex;flex-direction:column;gap:14px}
-.cIg a{font-size:17px;min-height:44px;display:flex;align-items:center}
-.cBtn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;margin-top:48px;background:var(--on-accent);color:var(--accent);text-decoration:none;border-radius:2px}
-.cFoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:96px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--on-accent) 35%,transparent)}
-.cFoot a{min-height:44px;display:flex;align-items:center}
-
-/* lightbox */
-dialog#lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
-dialog#lb::backdrop{background:rgba(18,18,17,.88)}
-.lbIn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 16px 24px}
-.lbFrame{position:relative;background:#000;width:min(100%,calc((100vh - 140px) * 16 / 9));aspect-ratio:16/9}
-.lbFrame.v{width:min(100%,calc((100vh - 140px) * 9 / 16));aspect-ratio:9/16}
-.lbFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.lbX{position:absolute;right:12px;top:8px;appearance:none;background:var(--bg);border:0;color:var(--ink);min-height:44px;padding:0 16px;cursor:pointer;border-radius:2px}
-.lbOpen{color:var(--bg)}
-
-/* tablet / mobile */
-@media (max-width:900px){
-  :root{--px:24px}
-  .igGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .heroTx{max-width:100%}
-  .heroBar{display:none}
-  .heroTx .srf{font-size:38px}
-  .heroVid{height:auto;aspect-ratio:16/9}
-  .sec{padding:72px var(--px)}
-  .sec h2.big{font-size:80px}
-  #trabajo{padding:72px 0 64px}
-  .abMain .lead{font-size:38px}
-  .cMail a{font-size:40px}
-}
-@media (max-width:700px){
-  :root{--px:16px}
-  header.top{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px var(--px) 0}
-  nav.main{grid-column:1/-1;order:3;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:0 20px}
-  .lb{padding:0 12px}
-  .hero h1{font-size:15cqw;white-space:normal}
-  .hero h1 span{display:block}
-  .heroTx .srf{font-size:32px;line-height:1.05}
-  .heroT{margin-top:18px}
-  .heroVid{margin-top:24px}
-  .vpill{left:12px;bottom:12px;padding:0 16px}
-  .feat{flex-direction:column;gap:12px;padding:18px 0 32px}
-  .feat .lab,.feat h2,.feat p{flex:0 0 auto}
-  .feat h2{font-size:40px}
-  .reels{padding:6px 0 40px}
-  .reelGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-  .reel{flex-direction:column;gap:8px;border:0;padding:0}
-  .reelTh{flex:none;width:100%}
-  .reelT{padding:0}
-  .reelT .dsp{font-size:16px}
-  .sec{padding:56px var(--px)}
-  .sec h2.big{font-size:60px;margin-top:12px}
-  #trabajo{padding:56px 0 48px}
-  .pstrip{grid-template-columns:repeat(3,300px);gap:16px;padding:28px var(--px) 16px}
-  .pcard h3{font-size:40px}
-  .pcard dl{grid-template-columns:1fr;gap:4px;padding-top:14px}
-  .pcard dd{margin-bottom:8px}
-  .igL{gap:16px}
-  .igSub .srf{font-size:28px}
-  .igGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px}
-  .mgrid{grid-template-columns:1fr;gap:36px;margin-top:32px}
-  .mgrid article{gap:12px}
-  .mgrid .vpanel{aspect-ratio:16/10}
-  .mgrid p{font-size:14px}
-  .abWrap{flex-direction:column;gap:40px;margin-top:32px}
-  .abPic{flex:0 0 auto;max-width:none;width:100%}
-  .abMain{flex:0 0 auto;gap:44px}
-  .abMain .lead{font-size:34px}
-  .abMain .body{font-size:16px}
-  .row,.tools{grid-template-columns:1fr;gap:6px}
-  .exTop h3{font-size:36px}
-  .ig-note{font-size:22px}
-  .contact{padding:72px var(--px) 24px}
-  .cRow{gap:28px;margin-top:40px}
-  .cMail{flex:0 1 100%;min-width:0}
-  .cMail a{font-size:26px;overflow-wrap:anywhere}
-  .cIg{flex:0 1 100%}
-  .cFoot{margin-top:64px}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.igTile img{transition:none}}
-</style>
+  <!-- Idioma y estado inicial: se resuelve antes del primer pintado para evitar parpadeos -->
+  <script>
+    (function () {
+      var r = document.documentElement, lang = 'en';   // sin elección guardada: inglés
+      try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') lang = s; } catch (e) {}
+      r.setAttribute('data-lang', lang);
+      r.setAttribute('lang', lang);
+      r.classList.add('js');   // sin JS los desplegables de proyectos quedan abiertos
+      // js-anim oculta los estados iniciales de la animación; si falla la carga de GSAP, se retira (onerror de los <script>)
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        r.classList.add('js-anim');
+      }
+    })();
+  </script>
 </head>
 <body>
-<a class="skip mono" href="#main"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
 
-<header class="top" id="top">
-  <a class="mono navl" href="#top" style="font-weight:500">J.C. Antolinez M.</a>
-  <nav class="main" aria-label="Principal / Main">
-    <a class="mono navl" href="#trabajo"><span class="es">Proyectos</span><span class="en">Projects</span></a>
-    <a class="mono navl" href="#instagram">Instagram</a>
-    <a class="mono navl" href="#mas-trabajos"><span class="es">Más trabajos</span><span class="en">More work</span></a>
-    <a class="mono navl" href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a>
-    <a class="mono navl" href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
-  </nav>
-  <div class="langs" role="group" aria-label="Idioma / Language">
-    <button class="lb" type="button" data-set-lang="es" aria-pressed="true">ES</button>
-    <button class="lb" type="button" data-set-lang="en" aria-pressed="false">EN</button>
-  </div>
-</header>
+  <a class="skip-link" href="#contenido"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
 
-<main id="main">
+  <!-- Cabecera fija -->
+  <header class="site-header" id="header">
+    <div class="header-bar">
+      <a class="logo" href="#inicio"><span class="es">Mi portfolio<span class="sr-only"> — inicio</span></span><span class="en">My portfolio<span class="sr-only"> — home</span></span></a>
 
-<section class="hero">
-  <div class="mono" style="color:var(--muted)"><span class="es">Portafolio</span><span class="en">Portfolio</span></div>
-  <h1 class="dsp"><span>Juan</span> <span>Camilo</span> <span>Antolinez M.</span></h1>
+      <nav class="nav" aria-label="Main" data-label-es="Principal" data-label-en="Main">
+        <a href="#trabajo"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+        <a href="#instagram">Instagram</a>
+        <a href="#mas-trabajos"><span class="es">Más trabajos</span><span class="en">More work</span></a>
+        <a href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span></a>
+        <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+      </nav>
 
-  <div class="heroT">
-    <div class="heroBar" aria-hidden="true"></div>
-    <div class="heroTx">
-      <p class="srf"><span class="es">Productor audiovisual junior.</span><span class="en">Junior audiovisual producer.</span></p>
-      <p><span class="es">Videografía, edición y posproducción.</span><span class="en">Videography, editing and post-production.</span></p>
+      <div class="header-end" data-fade>
+        <!-- Selector de idioma: banderas SVG en línea (los emojis de bandera no se ven en Windows). El "thumb" desliza según html[data-lang] -->
+        <div class="lang" id="lang-switch" role="group" aria-label="Idioma / Language">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English" title="English">
+            <svg class="flag" viewBox="15 0 30 30" width="22" height="22" aria-hidden="true" focusable="false">
+              <clipPath id="uk-cut"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+              <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-cut)" stroke="#C8102E" stroke-width="4"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+            </svg>
+          </button>
+          <button type="button" class="lang-btn" data-set-lang="es" lang="es" aria-pressed="false" aria-label="Español" title="Español">
+            <svg class="flag" viewBox="0 0 4 4" width="22" height="22" aria-hidden="true" focusable="false">
+              <rect width="4" height="4" fill="#AA151B"/>
+              <rect y="1" width="4" height="2" fill="#F1BF00"/>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">
+          <span class="es"><span class="m-closed">Menú</span><span class="m-open">Cerrar</span></span>
+          <span class="en"><span class="m-closed">Menu</span><span class="m-open">Close</span></span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <a class="vpanel nohov heroVid" href="https://vimeo.com/1234425863/36656b7552" target="_blank" rel="noopener" data-embed="https://player.vimeo.com/video/1234425863?h=36656b7552&autoplay=1" data-title="Boda: Proyecto 360" aria-label="Ver el video de la boda / Watch the wedding video">
-      <img src="images/boda.jpg" alt="Fotograma del video de la boda / Frame from the wedding video" fetchpriority="high" style="object-position:50% 56%">
-      <span class="mono vpill"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span class="es">Ver video</span><span class="en">Watch video</span></span>
-    </a>
-  </div>
-
-  <div class="feat">
-    <div class="lab"><span class="mono" style="color:var(--accent-d)"><span class="es">Destacado 01</span><span class="en">Featured 01</span></span></div>
-    <h2 class="dsp"><span class="es">Boda: Proyecto 360</span><span class="en">Wedding: 360 project</span></h2>
-    <p><span class="es">Preproducción, videografía de la ceremonia y posproducción completa: edición, color, música, VFX y 3 Reels.</span><span class="en">Pre-production, ceremony videography and full post-production: editing, color, music, VFX and 3 Reels.</span></p>
-  </div>
-
-  <div class="reels" id="reels">
-    <div class="mono" style="color:var(--accent-d)">Reels</div>
-    <div class="reelGrid">
-      <a class="reel" href="https://vimeo.com/1247333849?fl=ip&fe=ec" target="_blank" rel="noopener" data-embed="https://player.vimeo.com/video/1247333849?autoplay=1" data-ratio="v" data-title="The Bride">
-        <div class="reelTh"><img src="images/reel-bride.jpg" alt="Miniatura del reel The Bride" loading="lazy"><span class="playc"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#121211"/></svg></span></div>
-        <div class="reelT"><span class="dsp">The Bride</span></div>
-      </a>
-      <a class="reel" href="https://vimeo.com/1247333847?fl=ip&fe=ec" target="_blank" rel="noopener" data-embed="https://player.vimeo.com/video/1247333847?autoplay=1" data-ratio="v" data-title="The Groom">
-        <div class="reelTh"><img src="images/reel-groom.jpg" alt="Miniatura del reel The Groom" loading="lazy"><span class="playc"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#121211"/></svg></span></div>
-        <div class="reelT"><span class="dsp">The Groom</span></div>
-      </a>
-      <a class="reel" href="https://vimeo.com/1247333848?fl=ip&fe=ec" target="_blank" rel="noopener" data-embed="https://player.vimeo.com/video/1247333848?autoplay=1" data-ratio="v" data-title="The Venue">
-        <div class="reelTh"><img src="images/reel-venue.jpg" alt="Miniatura del reel The Venue" loading="lazy"><span class="playc"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#121211"/></svg></span></div>
-        <div class="reelT"><span class="dsp">The Venue</span></div>
-      </a>
+  <!-- Aviso de idioma ("nubecita"): se muestra una sola vez (JS). El contenedor role="status" existe siempre; la burbuja entra con "hidden" quitado,
+       para que se anuncie de forma amable. Posición (fixed) calculada desde el selector en JS -->
+  <div class="lang-tip-live" role="status" aria-live="polite">
+    <div class="lang-tip" id="lang-tip" hidden>
+      <p class="lang-tip-text"><span class="es">También disponible en inglés</span><span class="en">Also available in Spanish</span></p>
+      <button type="button" class="lang-tip-x" id="lang-tip-x" aria-label="Dismiss hint" title="Dismiss hint" data-label-es="Cerrar aviso" data-label-en="Dismiss hint">
+        <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" focusable="false"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </div>
-</section>
 
-<section id="trabajo" class="sec">
-  <div class="hd"><h2 class="dsp big"><span class="es">Proyectos</span><span class="en">Projects</span></h2></div>
-  <div class="pstrip">
-
-    <article class="pcard">
-      <a class="vpanel nohov" href="https://vimeo.com/1234425863/36656b7552" target="_blank" rel="noopener" data-embed="https://player.vimeo.com/video/1234425863?h=36656b7552&autoplay=1" data-title="Boda: Proyecto 360" aria-label="Ver el video de la boda / Watch the wedding video">
-        <img src="images/boda.jpg" alt="Fotograma del video de la boda / Frame from the wedding video" loading="lazy">
-        <span class="mono vpill"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span class="es">Ver video</span><span class="en">Watch video</span></span>
-      </a>
-      <div class="mono tag"><span class="es">01 · Filmmaker de boda · 2026</span><span class="en">01 · Wedding filmmaker · 2026</span></div>
-      <h3 class="dsp"><span class="es">Boda: Proyecto 360</span><span class="en">Wedding: 360 project</span></h3>
-      <p><span class="es">Un proyecto 360 de principio a fin. Planifiqué la cobertura, cubrí la ceremonia como videógrafo y me encargué de toda la posproducción.</span><span class="en">A full 360 project, start to finish. I planned the coverage, filmed the ceremony as videographer and handled all of the post-production.</span></p>
-      <dl>
-        <dt class="mono"><span class="es">Rol</span><span class="en">Role</span></dt>
-        <dd><span class="es">Preproducción, videografía y posproducción: edición, color, música y VFX</span><span class="en">Pre-production, videography and post-production: editing, color, music and VFX</span></dd>
-        <dt class="mono"><span class="es">Entregables</span><span class="en">Deliverables</span></dt>
-        <dd><span class="es">Video principal de la boda y 3 Reels</span><span class="en">Main wedding film and 3 Reels</span></dd>
-      </dl>
-    </article>
-
-    <article class="pcard">
-      <a class="vpanel nohov" href="https://www.dropbox.com/scl/fi/rtfqkjnkazxwium9imtu9/Actividad-3-Juan-Camilo-Antolinez.mp4?rlkey=zze7yk4oymu53dwdhvqg4h668&st=k7y0gesn&e=1&dl=0" target="_blank" rel="noopener" aria-label="Ver Scramble King / Watch Scramble King">
-        <img src="images/scramble-king.jpg" alt="Fotograma del documental Scramble King / Frame from the documentary Scramble King" loading="lazy" style="transform:scale(1.26)">
-        <span class="mono vpill"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span class="es">Ver video</span><span class="en">Watch video</span></span>
-      </a>
-      <div class="mono tag"><span class="es">02 · Documental · Académico</span><span class="en">02 · Documentary · Academic</span></div>
-      <h3 class="dsp">Scramble King</h3>
-      <p><span class="es">Documental de jiu-jitsu sobre Emilio Hernández. Es un trabajo de la clase de edición del máster, donde practicamos la edición multicámara. Yo edité el documental y añadí los textos.</span><span class="en">A jiu-jitsu documentary about Emilio Hernández, made for the master's editing class, where we practiced multicamera editing. I edited the film and added the text.</span></p>
-      <dl>
-        <dt class="mono"><span class="es">Rol</span><span class="en">Role</span></dt>
-        <dd><span class="es">Edición y textos</span><span class="en">Editing and text</span></dd>
-        <dt class="mono">Skills</dt>
-        <dd><span class="es">Edición multicámara</span><span class="en">Multicamera editing</span></dd>
-      </dl>
-    </article>
-
-    <article class="pcard">
-      <a class="vpanel nohov" href="https://www.youtube.com/watch?v=DbFZywMCQRQ" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/DbFZywMCQRQ?autoplay=1&rel=0" data-title="ARGOS: Éxito logístico" aria-label="Ver el proyecto Argos en YouTube / Watch the Argos project on YouTube">
-        <img src="images/argos.jpg" alt="Miniatura del video corporativo de Argos / Thumbnail of the Argos corporate video" loading="lazy">
-        <span class="mono vpill"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span class="es">Ver video</span><span class="en">Watch video</span></span>
-      </a>
-      <div class="mono tag"><span class="es">03 · Vídeo corporativo · 2025</span><span class="en">03 · Corporate video · 2025</span></div>
-      <h3 class="dsp"><span class="es">ARGOS: ÉXITO LOGÍSTICO</span><span class="en">ARGOS: Logistics success</span></h3>
-      <p><span class="es">Recibí todas las tomas grabadas por un equipo en Colombia y me encargué del montaje y la edición general, estructurando la narrativa visual del proyecto. La incorporación de textos y motion graphics estuvo a cargo de otro miembro del equipo.</span><span class="en">I received all the footage shot by a team in Colombia and took care of the assembly and overall edit, structuring the project's visual narrative. Text and motion graphics were handled by another team member.</span></p>
-      <dl>
-        <dt class="mono"><span class="es">Rol</span><span class="en">Role</span></dt>
-        <dd><span class="es">Montaje y edición general</span><span class="en">Assembly and overall edit</span></dd>
-      </dl>
-    </article>
+  <!-- Panel de menú a pantalla completa (móvil) -->
+  <div class="menu-panel" id="menu-panel">
+    <nav aria-label="Menú móvil / Mobile menu">
+      <a href="#trabajo" style="--i:0"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      <a href="#instagram" style="--i:1">Instagram</a>
+      <a href="#mas-trabajos" style="--i:2"><span class="es">Más trabajos</span><span class="en">More work</span></a>
+      <a href="#sobre-mi" style="--i:3"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <a href="#contacto" style="--i:4"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </nav>
   </div>
-</section>
 
-<section id="instagram" class="sec igSec">
-  <div class="igL">
-    <h2 class="dsp big">Instagram</h2>
-    <div class="igSub">
-      <p class="srf"><span class="es">Mi contenido personal.</span><span class="en">My personal content.</span></p>
-      <a class="mono ulink" href="https://www.instagram.com/juancam.fm/" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center">@juancam.fm ↗</a>
-    </div>
-  </div>
-  <div class="igGrid" id="igGrid" aria-live="polite"></div>
-</section>
+  <main id="contenido">
 
-<section id="mas-trabajos" class="sec">
-  <h2 class="dsp big"><span class="es">Más trabajos</span><span class="en">More work</span></h2>
-  <div class="mgrid">
-    <article>
-      <a class="vpanel nohov" href="https://youtu.be/wFDuoyuUWB0" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/wFDuoyuUWB0?autoplay=1&rel=0" data-title="Curso de fotografía · Tráiler" aria-label="Ver el tráiler en YouTube / Watch the trailer on YouTube">
-        <img src="images/curso-trailer.jpg" alt="Miniatura del tráiler del curso de fotografía / Photography course trailer thumbnail" loading="lazy">
-        <span class="mono vpill"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span class="es">Ver video</span><span class="en">Watch video</span></span>
+    <!-- Hero / inicio -->
+    <section class="hero" id="inicio">
+      <!-- Etiqueta: nombre + rol (texto real). En móvil estrecho el separador se oculta y el rol pasa a la segunda línea -->
+      <p class="label" data-fade>Juan Camilo Antolinez M.<span class="label-sep" aria-hidden="true"> · </span><span class="label-role"><span class="es">Productor audiovisual junior</span><span class="en">Junior audiovisual producer</span></span></p>
+
+      <!-- Título bilingüe: cada idioma lleva su propio .row con sus líneas (el CSS oculta el inactivo). Las letras son aria-hidden;
+           el texto accesible es el .sr-only. Desktop: "mi portfolio" en una fila (el CSS lo muestra en minúsculas). Móvil (≤768px): .row pasa a display:contents y quedan 2 líneas. -->
+      <h1 class="name" id="name">
+        <span class="es">
+          <span class="sr-only">Mi portfolio</span>
+          <span class="row" aria-hidden="true"><span class="line l1">MI</span><span class="line l2">PORTFOLIO</span></span>
+        </span>
+        <span class="en">
+          <span class="sr-only">My portfolio</span>
+          <span class="row" aria-hidden="true"><span class="line l1">MY</span><span class="line l2">PORTFOLIO</span></span>
+        </span>
+      </h1>
+    </section>
+
+    <!-- Vídeo destacado -->
+    <section class="featured" id="destacado" aria-labelledby="featured-title">
+      <a class="video-panel" id="video-panel" href="https://youtu.be/fePdXnm8OyU" target="_blank" rel="noopener">
+        <span class="video-bg" id="video-bg" aria-hidden="true"><img src="img/trabajos/boda.jpg" alt="Still from Wedding: 360 project: a country house with a garden and ceremony chairs, with the wedding invitation title" data-alt-es="Fotograma de Boda: Proyecto 360: finca con jardín y sillas de ceremonia, con el título de la invitación de boda" data-alt-en="Still from Wedding: 360 project: a country house with a garden and ceremony chairs, with the wedding invitation title" width="1600" height="900" decoding="async"></span>
+        <span class="pill">
+          <span aria-hidden="true">▶</span>
+          <span class="es">Ver video</span><span class="en">Watch video</span>
+        </span>
+        <span class="sr-only"><span class="es">: Boda: Proyecto 360 (se abre en una pestaña nueva)</span><span class="en">: Wedding: 360 project (opens in a new tab)</span></span>
       </a>
-      <h3 class="dsp"><span class="es">Curso de fotografía · Tráiler</span><span class="en">Photography course · Trailer</span></h3>
-      <p><span class="es">Recibí las tomas del creador y las edité, añadí música y una gradación de color básica. También edité unos 10 de los 39 videos que forman el curso.</span><span class="en">I received the creator's footage and edited it, added music and a basic color grade. I also edited around 10 of the 39 videos that make up the course.</span></p>
-    </article>
-    <article>
-      <a class="vpanel nohov" href="https://www.youtube.com/watch?v=wOhnTtXL5Kw" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/wOhnTtXL5Kw?autoplay=1&rel=0" data-title="¿Deberías comprar este lente?" aria-label="Ver el video en YouTube / Watch the video on YouTube">
-        <img src="images/lente.jpg" alt="Miniatura de ¿Deberías comprar este lente? / Thumbnail of Should you buy this lens?" loading="lazy">
-        <span class="mono vpill"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span class="es">Ver video</span><span class="en">Watch video</span></span>
-      </a>
-      <h3 class="dsp"><span class="es">¿Deberías comprar este lente?</span><span class="en">Should you buy this lens?</span></h3>
-      <p><span class="es">Edición completa para un creador de contenido, de principio a fin, pensada para mantener la atención desde el primer segundo.</span><span class="en">Full edit for a content creator, start to finish, built to hold attention from the very first second.</span></p>
-    </article>
-    <article>
-      <a class="vpanel nohov" href="https://www.dropbox.com/scl/fi/1n3stw1klt0fg51w24m6l/Actividad-2-Juan-camilo.mp4?rlkey=hccnxbu86d7gv7xw08u2kbs2r&st=74v93w8w&e=1&dl=0" target="_blank" rel="noopener" aria-label="Ver Believer / Watch Believer">
-        <img src="images/believer.jpg" alt="Miniatura de Believer de Imagine Dragons / Thumbnail of Believer by Imagine Dragons" loading="lazy">
-        <span class="mono vpill"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span class="es">Ver video</span><span class="en">Watch video</span></span>
-      </a>
-      <h3 class="dsp">Believer · Imagine Dragons</h3>
-      <p><span class="es">Proyecto académico. Recibimos el material en crudo y reeditamos el video según nuestra interpretación de cómo debería ser el videoclip.</span><span class="en">Academic project. We received the raw footage and re-edited the video according to our own interpretation of how the music video should go.</span></p>
-    </article>
-  </div>
-</section>
 
-<section id="sobre-mi" class="sec">
-  <h2 class="dsp big"><span class="es">Sobre mí</span><span class="en">About</span></h2>
+      <div class="featured-meta" id="featured-meta">
+        <p class="kicker"><span class="es">Destacado 01</span><span class="en">Featured 01</span></p>
+        <h2 class="featured-title" id="featured-title"><span class="es">Boda: Proyecto 360</span><span class="en">Wedding: 360 project</span></h2>
+        <p class="featured-text">
+          <span class="es">Preproducción, videografía de la ceremonia y posproducción completa: edición, color, música, VFX y 3 Reels.</span>
+          <span class="en">Pre-production, ceremony videography and full post-production: editing, color, music, VFX and 3 Reels.</span>
+        </p>
+      </div>
+    </section>
 
-  <div class="abWrap">
-    <div class="abPic">
-      <div class="abPhoto"><img src="images/retrato.jpg" alt="Retrato de Juan Camilo Antolinez M. / Portrait of Juan Camilo Antolinez M." loading="lazy"></div>
-      <div class="mono" style="color:var(--muted);margin-top:12px">Juan Camilo Antolinez M.</div>
-    </div>
+    <!-- REELS OCULTOS: quitar "hidden" para mostrarlos -->
+    <section class="reels" id="reels" aria-labelledby="reels-title" hidden>
+      <h2 class="reels-label" id="reels-title">Reels</h2>
+      <ul class="reels-grid">
+        <li class="reel-item">
+          <a class="reel-card" href="https://vimeo.com/1247333849?fl=ip&amp;fe=ec" target="_blank" rel="noopener">
+            <span class="reel-thumb" aria-hidden="true">
+              <!-- MINIATURA: cuando haya imagen, añadir aquí <img src="img/reel-the-bride.jpg" alt="" loading="lazy"> (9:16) -->
+              <span class="reel-play"><svg viewBox="0 0 10 10" focusable="false"><path d="M3 1.8v6.4L8 5z"/></svg></span>
+            </span>
+            <span class="reel-title">The Bride</span>
+            <span class="sr-only"><span class="es">: reel en Vimeo (se abre en una pestaña nueva)</span><span class="en">: reel on Vimeo (opens in a new tab)</span></span>
+          </a>
+        </li>
+        <li class="reel-item">
+          <a class="reel-card" href="https://vimeo.com/1247333847?fl=ip&amp;fe=ec" target="_blank" rel="noopener">
+            <span class="reel-thumb" aria-hidden="true">
+              <!-- MINIATURA: cuando haya imagen, añadir aquí <img src="img/reel-the-groom.jpg" alt="" loading="lazy"> (9:16) -->
+              <span class="reel-play"><svg viewBox="0 0 10 10" focusable="false"><path d="M3 1.8v6.4L8 5z"/></svg></span>
+            </span>
+            <span class="reel-title">The Groom</span>
+            <span class="sr-only"><span class="es">: reel en Vimeo (se abre en una pestaña nueva)</span><span class="en">: reel on Vimeo (opens in a new tab)</span></span>
+          </a>
+        </li>
+        <li class="reel-item">
+          <a class="reel-card" href="https://vimeo.com/1247333848?fl=ip&amp;fe=ec" target="_blank" rel="noopener">
+            <span class="reel-thumb" aria-hidden="true">
+              <!-- MINIATURA: cuando haya imagen, añadir aquí <img src="img/reel-the-venue.jpg" alt="" loading="lazy"> (9:16) -->
+              <span class="reel-play"><svg viewBox="0 0 10 10" focusable="false"><path d="M3 1.8v6.4L8 5z"/></svg></span>
+            </span>
+            <span class="reel-title">The Venue</span>
+            <span class="sr-only"><span class="es">: reel en Vimeo (se abre en una pestaña nueva)</span><span class="en">: reel on Vimeo (opens in a new tab)</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-    <div class="abMain">
-      <p class="srf lead"><span class="es">Me adapto rápido, y tengo buen ojo.</span><span class="en">I adapt fast, and I have a good eye.</span></p>
+    <!-- ======================================================================
+         PROYECTOS — los datos de cada proyecto están UNA vez por vista (HTML estático, sin depender de JS).
+         Para editar un proyecto, buscar su data-project="N" en las dos vistas: Zoom (.pz-item) y Lista (.pl-row).
+         Las miniaturas (img/trabajos/) están dentro de cada .pm; el alt cambia de idioma desde el JS (data-alt-es / data-alt-en)
+         ====================================================================== -->
+    <section class="projects" id="trabajo" aria-labelledby="projects-title">
+      <div class="projects-head">
+        <h2 class="projects-title" id="projects-title"><span class="ln es">Proyectos</span><span class="ln en">Projects</span></h2>
+      </div>
 
-      <p class="body"><span class="es">Me adapto con rapidez a cada formato, proyecto y equipo, y me integro como parte del grupo desde el primer día. Lo que más destacan mis clientes y las personas con las que he colaborado es mi buen ojo: criterio visual para decidir qué mostrar y cómo. Se nota en las piezas que he producido y también en mi contenido personal.</span><span class="en">I adapt quickly to any format, project or team, and I join in as part of the group from day one. What my clients and collaborators mention most is my good eye: the visual judgment to decide what to show and how. It shows in the pieces I've produced and in my personal content.</span></p>
-
-      <div>
-        <div class="mono lbl"><span class="es">Filosofía</span><span class="en">Philosophy</span></div>
-        <div class="phil">
-          <div>
-            <span class="mono" style="color:var(--accent-d)">01</span>
-            <h3 class="dsp"><span class="es">Empezar por la historia</span><span class="en">Start with the story</span></h3>
-            <p><span class="es">Primero entiendo qué necesitas y qué quieres comunicar; con eso claro, cada decisión apunta a un mejor resultado.</span><span class="en">First I understand what you need and what you want to say; with that clear, every decision points to a better result.</span></p>
+      <!-- ===== OPCIÓN A — ZOOM (bloques a pantalla completa) ===== -->
+      <div class="pz" id="vista-zoom">
+        <article class="pz-item" data-project="1">
+          <div class="pz-stage">
+            <div class="pz-media" aria-hidden="true">
+              <div class="pm" aria-hidden="true">
+                <img src="img/trabajos/scramble-king.jpg" alt="Emilio Hernández in a gym wearing a black gi, with the Scramble King title over the frame" data-alt-es="Emilio Hernández en un gimnasio, con el kimono negro, y el título Scramble King sobreimpreso" data-alt-en="Emilio Hernández in a gym wearing a black gi, with the Scramble King title over the frame" width="1280" height="576" loading="lazy" decoding="async">
+              </div>
+              <span class="pz-shade"></span>
+            </div>
+            <p class="pz-count">01 / 03</p>
+            <div class="pz-text">
+              <p class="pz-tag"><span class="es">01 · Documental · Académico</span><span class="en">01 · Documentary · Academic</span></p>
+              <h3 class="pz-title">Scramble King</h3>
+              <p class="pz-line"><span class="es">Documental de jiu-jitsu sobre Emilio Hernández.</span><span class="en">A jiu-jitsu documentary about Emilio Hernández.</span></p>
+              <div class="pz-foot">
+                <div class="pz-actions">
+                  <button type="button" class="btn btn-more" data-acc aria-expanded="false" aria-controls="pz-panel-1">
+                    <span class="es"><span class="t-more">Ver más</span><span class="t-less">Ver menos</span><span class="sr-only">: Scramble King</span></span>
+                    <span class="en"><span class="t-more">See more</span><span class="t-less">See less</span><span class="sr-only">: Scramble King</span></span>
+                  </button>
+                  <a class="btn btn-pill" href="https://www.dropbox.com/scl/fi/rtfqkjnkazxwium9imtu9/Actividad-3-Juan-Camilo-Antolinez.mp4?rlkey=zze7yk4oymu53dwdhvqg4h668&amp;st=k7y0gesn&amp;e=1&amp;dl=0" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span class="es">Ver video</span><span class="en">Watch video</span><span class="sr-only"><span class="es">: Scramble King (se abre en una pestaña nueva)</span><span class="en">: Scramble King (opens in a new tab)</span></span></a>
+                </div>
+                <div class="acc pz-panel" id="pz-panel-1">
+                  <div class="acc-inner">
+                    <div class="pz-panel-body" data-lenis-prevent>
+                      <p class="desc"><span class="es">Documental de jiu-jitsu sobre Emilio Hernández. Es un trabajo de la clase de edición del máster, donde practicamos la edición multicámara. Yo edité el documental y añadí los textos.</span><span class="en">A jiu-jitsu documentary about Emilio Hernández, made for the master's editing class, where we practiced multicamera editing. I edited the film and added the text.</span></p>
+                      <dl class="spec">
+                        <div><dt><span class="es">Rol</span><span class="en">Role</span></dt><dd><span class="es">Edición y textos</span><span class="en">Editing and text</span></dd></div>
+                        <div><dt><span class="es">Skills</span><span class="en">Skills</span></dt><dd><span class="es">Edición multicámara</span><span class="en">Multicamera editing</span></dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div>
-            <span class="mono" style="color:var(--accent-d)">02</span>
-            <h3 class="dsp"><span class="es">El sonido cuenta la mitad</span><span class="en">Sound tells half the story</span></h3>
-            <p><span class="es">Una buena mezcla, la música correcta y el diseño sonoro hacen que el contenido se sienta profesional.</span><span class="en">A good mix, the right music and sound design make the content feel professional.</span></p>
+        </article>
+        <article class="pz-item" data-project="2">
+          <div class="pz-stage">
+            <div class="pz-media" aria-hidden="true">
+              <div class="pm" aria-hidden="true">
+                <img src="img/trabajos/argos.jpg" alt="Still from the ARGOS corporate video: two men talking at a logistics site, next to the success-story title" data-alt-es="Fotograma del vídeo corporativo de ARGOS: dos hombres conversan en una planta logística, junto al título del caso de éxito" data-alt-en="Still from the ARGOS corporate video: two men talking at a logistics site, next to the success-story title" width="640" height="360" loading="lazy" decoding="async">
+              </div>
+              <span class="pz-shade"></span>
+            </div>
+            <p class="pz-count">02 / 03</p>
+            <div class="pz-text">
+              <p class="pz-tag"><span class="es">02 · Vídeo corporativo · 2025</span><span class="en">02 · Corporate video · 2025</span></p>
+              <h3 class="pz-title"><span class="es">ARGOS: Éxito logístico</span><span class="en">ARGOS: Logistics success</span></h3>
+              <p class="pz-line"><span class="es">Montaje y edición de un vídeo corporativo grabado en Colombia.</span><span class="en">Assembly and edit of a corporate video shot in Colombia.</span></p>
+              <div class="pz-foot">
+                <div class="pz-actions">
+                  <button type="button" class="btn btn-more" data-acc aria-expanded="false" aria-controls="pz-panel-2">
+                    <span class="es"><span class="t-more">Ver más</span><span class="t-less">Ver menos</span><span class="sr-only">: ARGOS: Éxito logístico</span></span>
+                    <span class="en"><span class="t-more">See more</span><span class="t-less">See less</span><span class="sr-only">: ARGOS: Logistics success</span></span>
+                  </button>
+                  <a class="btn btn-pill" href="https://www.youtube.com/watch?v=DbFZywMCQRQ" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span class="es">Ver video</span><span class="en">Watch video</span><span class="sr-only"><span class="es">: ARGOS: Éxito logístico (se abre en una pestaña nueva)</span><span class="en">: ARGOS: Logistics success (opens in a new tab)</span></span></a>
+                </div>
+                <div class="acc pz-panel" id="pz-panel-2">
+                  <div class="acc-inner">
+                    <div class="pz-panel-body" data-lenis-prevent>
+                      <p class="desc"><span class="es">Recibí todas las tomas grabadas por un equipo en Colombia y me encargué del montaje y la edición general, estructurando la narrativa visual del proyecto. La incorporación de textos y motion graphics estuvo a cargo de otro miembro del equipo.</span><span class="en">I received all the footage shot by a team in Colombia and took care of the assembly and overall edit, structuring the project's visual narrative. Text and motion graphics were handled by another team member.</span></p>
+                      <dl class="spec">
+                        <div><dt><span class="es">Rol</span><span class="en">Role</span></dt><dd><span class="es">Montaje y edición general</span><span class="en">Assembly and overall edit</span></dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div>
-            <span class="mono" style="color:var(--accent-d)">03</span>
-            <h3 class="dsp"><span class="es">Cuidar el proceso completo</span><span class="en">Care for the whole process</span></h3>
-            <p><span class="es">De la preproducción a la entrega, sin dejar cabos sueltos.</span><span class="en">From pre-production to delivery, with no loose ends.</span></p>
+        </article>
+        <article class="pz-item" data-project="3">
+          <div class="pz-stage">
+            <div class="pz-media" aria-hidden="true">
+              <div class="pm" aria-hidden="true">
+                <img src="img/trabajos/believer.jpg" alt="Silhouetted figure facing colorful pyramids and three columns of orange, green and blue light, image for Believer by Imagine Dragons" data-alt-es="Figura en silueta frente a pirámides de colores y tres columnas de luz naranja, verde y azul, imagen de Believer de Imagine Dragons" data-alt-en="Silhouetted figure facing colorful pyramids and three columns of orange, green and blue light, image for Believer by Imagine Dragons" width="1200" height="688" loading="lazy" decoding="async">
+              </div>
+              <span class="pz-shade"></span>
+            </div>
+            <p class="pz-count">03 / 03</p>
+            <div class="pz-text">
+              <p class="pz-tag"><span class="es">03 · Videoclip · Académico</span><span class="en">03 · Music video · Academic</span></p>
+              <h3 class="pz-title">Believer · Imagine Dragons</h3>
+              <p class="pz-line"><span class="es">Reedición del videoclip a partir del material en crudo.</span><span class="en">A re-edit of the music video from the raw footage.</span></p>
+              <div class="pz-foot">
+                <div class="pz-actions">
+                  <button type="button" class="btn btn-more" data-acc aria-expanded="false" aria-controls="pz-panel-3">
+                    <span class="es"><span class="t-more">Ver más</span><span class="t-less">Ver menos</span><span class="sr-only">: Believer · Imagine Dragons</span></span>
+                    <span class="en"><span class="t-more">See more</span><span class="t-less">See less</span><span class="sr-only">: Believer · Imagine Dragons</span></span>
+                  </button>
+                  <a class="btn btn-pill" href="https://www.dropbox.com/scl/fi/1n3stw1klt0fg51w24m6l/Actividad-2-Juan-camilo.mp4?rlkey=hccnxbu86d7gv7xw08u2kbs2r&amp;st=74v93w8w&amp;e=1&amp;dl=0" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span class="es">Ver video</span><span class="en">Watch video</span><span class="sr-only"><span class="es">: Believer · Imagine Dragons (se abre en una pestaña nueva)</span><span class="en">: Believer · Imagine Dragons (opens in a new tab)</span></span></a>
+                </div>
+                <div class="acc pz-panel" id="pz-panel-3">
+                  <div class="acc-inner">
+                    <div class="pz-panel-body" data-lenis-prevent>
+                      <p class="desc"><span class="es">Proyecto académico. Recibimos el material en crudo y reeditamos el video según nuestra interpretación de cómo debería ser el videoclip.</span><span class="en">Academic project. We received the raw footage and re-edited the video according to our own interpretation of how the music video should go.</span></p>
+                      <dl class="spec">
+                        <div><dt><span class="es">Rol</span><span class="en">Role</span></dt><dd><span class="es">Reedición y montaje</span><span class="en">Re-edit and assembly</span></dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+        </article>
+      </div>
+
+      <!-- ===== OPCIÓN B — LISTA con vista previa y acordeón ===== -->
+      <div class="pl" id="vista-lista">
+        <ol class="pl-list">
+          <li class="pl-row" data-project="1">
+            <h3 class="pl-heading">
+              <button type="button" class="pl-btn" id="pl-btn-1" data-acc aria-expanded="false" aria-controls="pl-panel-1">
+                <span class="pl-num">01</span>
+                <span class="pl-title">Scramble King</span>
+                <span class="pl-meta"><span class="es">Documental · Académico</span><span class="en">Documentary · Academic</span></span>
+                <span class="pl-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc" id="pl-panel-1">
+              <div class="acc-inner">
+                <div class="pl-detail">
+                  <div class="pl-media">
+                    <div class="pm" aria-hidden="true">
+                      <img src="img/trabajos/scramble-king.jpg" alt="Emilio Hernández in a gym wearing a black gi, with the Scramble King title over the frame" data-alt-es="Emilio Hernández en un gimnasio, con el kimono negro, y el título Scramble King sobreimpreso" data-alt-en="Emilio Hernández in a gym wearing a black gi, with the Scramble King title over the frame" width="1280" height="576" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="pl-info">
+                    <p class="desc"><span class="es">Documental de jiu-jitsu sobre Emilio Hernández. Es un trabajo de la clase de edición del máster, donde practicamos la edición multicámara. Yo edité el documental y añadí los textos.</span><span class="en">A jiu-jitsu documentary about Emilio Hernández, made for the master's editing class, where we practiced multicamera editing. I edited the film and added the text.</span></p>
+                    <dl class="spec">
+                      <div><dt><span class="es">Rol</span><span class="en">Role</span></dt><dd><span class="es">Edición y textos</span><span class="en">Editing and text</span></dd></div>
+                      <div><dt><span class="es">Skills</span><span class="en">Skills</span></dt><dd><span class="es">Edición multicámara</span><span class="en">Multicamera editing</span></dd></div>
+                    </dl>
+                    <a class="btn btn-pill on-page" href="https://www.dropbox.com/scl/fi/rtfqkjnkazxwium9imtu9/Actividad-3-Juan-Camilo-Antolinez.mp4?rlkey=zze7yk4oymu53dwdhvqg4h668&amp;st=k7y0gesn&amp;e=1&amp;dl=0" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span class="es">Ver video</span><span class="en">Watch video</span><span class="sr-only"><span class="es">: Scramble King (se abre en una pestaña nueva)</span><span class="en">: Scramble King (opens in a new tab)</span></span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pl-row" data-project="2">
+            <h3 class="pl-heading">
+              <button type="button" class="pl-btn" id="pl-btn-2" data-acc aria-expanded="false" aria-controls="pl-panel-2">
+                <span class="pl-num">02</span>
+                <span class="pl-title"><span class="es">ARGOS: Éxito logístico</span><span class="en">ARGOS: Logistics success</span></span>
+                <span class="pl-meta"><span class="es">Vídeo corporativo · 2025</span><span class="en">Corporate video · 2025</span></span>
+                <span class="pl-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc" id="pl-panel-2">
+              <div class="acc-inner">
+                <div class="pl-detail">
+                  <div class="pl-media">
+                    <div class="pm" aria-hidden="true">
+                      <img src="img/trabajos/argos.jpg" alt="Still from the ARGOS corporate video: two men talking at a logistics site, next to the success-story title" data-alt-es="Fotograma del vídeo corporativo de ARGOS: dos hombres conversan en una planta logística, junto al título del caso de éxito" data-alt-en="Still from the ARGOS corporate video: two men talking at a logistics site, next to the success-story title" width="640" height="360" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="pl-info">
+                    <p class="desc"><span class="es">Recibí todas las tomas grabadas por un equipo en Colombia y me encargué del montaje y la edición general, estructurando la narrativa visual del proyecto. La incorporación de textos y motion graphics estuvo a cargo de otro miembro del equipo.</span><span class="en">I received all the footage shot by a team in Colombia and took care of the assembly and overall edit, structuring the project's visual narrative. Text and motion graphics were handled by another team member.</span></p>
+                    <dl class="spec">
+                      <div><dt><span class="es">Rol</span><span class="en">Role</span></dt><dd><span class="es">Montaje y edición general</span><span class="en">Assembly and overall edit</span></dd></div>
+                    </dl>
+                    <a class="btn btn-pill on-page" href="https://www.youtube.com/watch?v=DbFZywMCQRQ" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span class="es">Ver video</span><span class="en">Watch video</span><span class="sr-only"><span class="es">: ARGOS: Éxito logístico (se abre en una pestaña nueva)</span><span class="en">: ARGOS: Logistics success (opens in a new tab)</span></span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pl-row" data-project="3">
+            <h3 class="pl-heading">
+              <button type="button" class="pl-btn" id="pl-btn-3" data-acc aria-expanded="false" aria-controls="pl-panel-3">
+                <span class="pl-num">03</span>
+                <span class="pl-title">Believer · Imagine Dragons</span>
+                <span class="pl-meta"><span class="es">Videoclip · Académico</span><span class="en">Music video · Academic</span></span>
+                <span class="pl-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc" id="pl-panel-3">
+              <div class="acc-inner">
+                <div class="pl-detail">
+                  <div class="pl-media">
+                    <div class="pm" aria-hidden="true">
+                      <img src="img/trabajos/believer.jpg" alt="Silhouetted figure facing colorful pyramids and three columns of orange, green and blue light, image for Believer by Imagine Dragons" data-alt-es="Figura en silueta frente a pirámides de colores y tres columnas de luz naranja, verde y azul, imagen de Believer de Imagine Dragons" data-alt-en="Silhouetted figure facing colorful pyramids and three columns of orange, green and blue light, image for Believer by Imagine Dragons" width="1200" height="688" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="pl-info">
+                    <p class="desc"><span class="es">Proyecto académico. Recibimos el material en crudo y reeditamos el video según nuestra interpretación de cómo debería ser el videoclip.</span><span class="en">Academic project. We received the raw footage and re-edited the video according to our own interpretation of how the music video should go.</span></p>
+                    <dl class="spec">
+                      <div><dt><span class="es">Rol</span><span class="en">Role</span></dt><dd><span class="es">Reedición y montaje</span><span class="en">Re-edit and assembly</span></dd></div>
+                    </dl>
+                    <a class="btn btn-pill on-page" href="https://www.dropbox.com/scl/fi/1n3stw1klt0fg51w24m6l/Actividad-2-Juan-camilo.mp4?rlkey=hccnxbu86d7gv7xw08u2kbs2r&amp;st=74v93w8w&amp;e=1&amp;dl=0" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span class="es">Ver video</span><span class="en">Watch video</span><span class="sr-only"><span class="es">: Believer · Imagine Dragons (se abre en una pestaña nueva)</span><span class="en">: Believer · Imagine Dragons (opens in a new tab)</span></span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <!-- Vista previa flotante (solo puntero fino; la rellena el JS clonando los .pm de arriba) -->
+        <div class="pl-preview" aria-hidden="true"><div class="pl-preview-track"></div></div>
+      </div>
+    </section>
+
+    <!-- Instagram: contenido personal (reels). Imágenes en img/instagram/ (el alt cambia de idioma desde el JS con data-alt-es / data-alt-en) -->
+    <section class="ig" id="instagram" aria-labelledby="ig-title">
+      <div class="ig-head">
+        <h2 class="ig-title" id="ig-title"><span class="ln">Instagram</span></h2>
+        <div class="ig-sub">
+          <p class="ig-phrase"><span class="es">Mi contenido personal.</span><span class="en">My personal content.</span></p>
+          <a class="ig-handle" href="https://www.instagram.com/juancam.fm/" target="_blank" rel="noopener"><span class="ig-handle-t">@juancam.fm <span aria-hidden="true">↗</span></span><span class="sr-only"><span class="es"> (se abre en una pestaña nueva)</span><span class="en"> (opens in a new tab)</span></span></a>
+        </div>
+      </div>
+      <ul class="ig-grid">
+        <li class="ig-item">
+          <a class="ig-card" href="https://www.instagram.com/reel/DbYPPG4s8Nx/?igsh=N3Q5dWpqamg2M3Zx" target="_blank" rel="noopener">
+            <img src="img/instagram/ig-01.jpg" alt="Silhouette of a man photographing a sunset over the water in Sweden" data-alt-es="Silueta de un hombre fotografiando con el móvil un atardecer sobre el agua en Suecia" data-alt-en="Silhouette of a man photographing a sunset over the water in Sweden" width="720" height="811" loading="lazy" decoding="async">
+            <span class="ig-play" aria-hidden="true"><svg viewBox="0 0 10 10" focusable="false"><path d="M3 1.8v6.4L8 5z"/></svg></span>
+            <span class="ig-shade">
+              <span class="ig-name"><span class="es">Atardecer en Suecia</span><span class="en">Sunset in Sweden</span></span>
+              <span class="ig-cat"><span class="es">Viajes</span><span class="en">Travel</span></span>
+            </span>
+            <span class="sr-only"><span class="es">(se abre en una pestaña nueva)</span><span class="en">(opens in a new tab)</span></span>
+          </a>
+        </li>
+        <li class="ig-item">
+          <a class="ig-card" href="https://www.instagram.com/reel/DbJYCNnt5EX/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener">
+            <img src="img/instagram/ig-02.jpg" alt="Airplane wing against a blue sky, seen from the window" data-alt-es="Ala de un avión sobre un cielo azul, vista desde la ventanilla" data-alt-en="Airplane wing against a blue sky, seen from the window" width="700" height="393" loading="lazy" decoding="async">
+            <span class="ig-play" aria-hidden="true"><svg viewBox="0 0 10 10" focusable="false"><path d="M3 1.8v6.4L8 5z"/></svg></span>
+            <span class="ig-shade">
+              <span class="ig-name"><span class="es">Esta sensación</span><span class="en">This feeling</span></span>
+              <span class="ig-cat"><span class="es">Narrativa</span><span class="en">Storytelling</span></span>
+            </span>
+            <span class="sr-only"><span class="es">(se abre en una pestaña nueva)</span><span class="en">(opens in a new tab)</span></span>
+          </a>
+        </li>
+        <li class="ig-item">
+          <a class="ig-card" href="https://www.instagram.com/reel/DVdY_20DUIz/" target="_blank" rel="noopener">
+            <img src="img/instagram/ig-03.jpg" alt="Two men with coffee cups sitting in a café" data-alt-es="Dos hombres con vasos de café sentados en una cafetería" data-alt-en="Two men with coffee cups sitting in a café" width="800" height="757" loading="lazy" decoding="async">
+            <span class="ig-play" aria-hidden="true"><svg viewBox="0 0 10 10" focusable="false"><path d="M3 1.8v6.4L8 5z"/></svg></span>
+            <span class="ig-shade">
+              <span class="ig-name"><span class="es">Edit de fitness</span><span class="en">Fitness edit</span></span>
+              <span class="ig-cat"><span class="es">Entrenamiento</span><span class="en">Training</span></span>
+            </span>
+            <span class="sr-only"><span class="es">(se abre en una pestaña nueva)</span><span class="en">(opens in a new tab)</span></span>
+          </a>
+        </li>
+        <li class="ig-item">
+          <a class="ig-card" href="https://www.instagram.com/reel/DZHrpfXtz3h/" target="_blank" rel="noopener">
+            <img src="img/instagram/ig-04.jpg" alt="Still from vlog 003: a man having breakfast by a window with palm trees" data-alt-es="Fotograma del vlog 003: un hombre desayunando junto a una ventana con palmeras" data-alt-en="Still from vlog 003: a man having breakfast by a window with palm trees" width="800" height="450" loading="lazy" decoding="async">
+            <span class="ig-play" aria-hidden="true"><svg viewBox="0 0 10 10" focusable="false"><path d="M3 1.8v6.4L8 5z"/></svg></span>
+            <span class="ig-shade">
+              <span class="ig-name"><span class="es">Vlog personal</span><span class="en">Personal vlog</span></span>
+              <span class="ig-cat"><span class="es">Estilo de vida</span><span class="en">Lifestyle</span></span>
+            </span>
+            <span class="sr-only"><span class="es">(se abre en una pestaña nueva)</span><span class="en">(opens in a new tab)</span></span>
+          </a>
+        </li>
+        <li class="ig-item">
+          <a class="ig-card" href="https://www.instagram.com/reel/DZaUojbsLty/" target="_blank" rel="noopener">
+            <img src="img/instagram/ig-05.jpg" alt="Still from vlog 004 with inverted colors: reflections in a glass window" data-alt-es="Fotograma del vlog 004 con colores invertidos: reflejos en un cristal" data-alt-en="Still from vlog 004 with inverted colors: reflections in a glass window" width="800" height="450" loading="lazy" decoding="async">
+            <span class="ig-play" aria-hidden="true"><svg viewBox="0 0 10 10" focusable="false"><path d="M3 1.8v6.4L8 5z"/></svg></span>
+            <span class="ig-shade">
+              <span class="ig-name"><span class="es">Vlog personal</span><span class="en">Personal vlog</span></span>
+              <span class="ig-cat"><span class="es">Estilo de vida</span><span class="en">Lifestyle</span></span>
+            </span>
+            <span class="sr-only"><span class="es">(se abre en una pestaña nueva)</span><span class="en">(opens in a new tab)</span></span>
+          </a>
+        </li>
+        <li class="ig-item">
+          <a class="ig-card" href="https://www.instagram.com/reel/DU30mbBjKUP/" target="_blank" rel="noopener">
+            <img src="img/instagram/ig-06.jpg" alt="Two men in winter coats in front of windmills in Holland" data-alt-es="Dos hombres con abrigos de invierno frente a unos molinos de viento en Holanda" data-alt-en="Two men in winter coats in front of windmills in Holland" width="800" height="559" loading="lazy" decoding="async">
+            <span class="ig-play" aria-hidden="true"><svg viewBox="0 0 10 10" focusable="false"><path d="M3 1.8v6.4L8 5z"/></svg></span>
+            <span class="ig-shade">
+              <span class="ig-name"><span class="es">Viaje a Holanda</span><span class="en">Trip to Holland</span></span>
+              <span class="ig-cat"><span class="es">Viajes</span><span class="en">Travel</span></span>
+            </span>
+            <span class="sr-only"><span class="es">(se abre en una pestaña nueva)</span><span class="en">(opens in a new tab)</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Más trabajos: dos piezas de YouTube. Miniaturas en img/trabajos/ (el alt cambia de idioma desde el JS con data-alt-es / data-alt-en) -->
+    <section class="more" id="mas-trabajos" aria-labelledby="more-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="more-title"><span class="ln es">Más trabajos</span><span class="ln en">More work</span></h2>
+      </div>
+      <ul class="more-grid">
+        <li class="more-item">
+          <a class="more-card" href="https://youtu.be/wFDuoyuUWB0" target="_blank" rel="noopener">
+            <span class="more-thumb" aria-hidden="true">
+              <img src="img/trabajos/curso-fotografia.jpg" alt="" data-alt-es="Fotograma del tráiler del curso de fotografía: un hombre de espaldas caminando por la ciudad con una cámara en la mano" data-alt-en="Still from the photography course trailer: a man seen from behind walking through the city holding a camera" width="640" height="360" loading="lazy" decoding="async">
+              <span class="pill more-pill"><span aria-hidden="true">▶</span><span class="es">Ver video</span><span class="en">Watch video</span></span>
+            </span>
+            <span class="more-body">
+              <span class="more-title"><span class="es">Curso de fotografía · Tráiler</span><span class="en">Photography course · Trailer</span></span>
+              <span class="more-text"><span class="es">Recibí las tomas del creador y las edité, añadí música y una gradación de color básica. También edité unos 10 de los 39 videos que forman el curso.</span><span class="en">I received the creator's footage and edited it, added music and a basic color grade. I also edited around 10 of the 39 videos that make up the course.</span></span>
+            </span>
+            <span class="sr-only"><span class="es">: Curso de fotografía · Tráiler, en YouTube (se abre en una pestaña nueva)</span><span class="en">: Photography course · Trailer, on YouTube (opens in a new tab)</span></span>
+          </a>
+        </li>
+        <li class="more-item">
+          <a class="more-card" href="https://www.youtube.com/watch?v=wOhnTtXL5Kw" target="_blank" rel="noopener">
+            <span class="more-thumb" aria-hidden="true">
+              <img src="img/trabajos/lente.jpg" alt="" data-alt-es="Fotograma del vídeo sobre el lente: una mano sostiene una cámara con un objetivo Canon 24-70 frente a una bahía" data-alt-en="Still from the lens video: a hand holding a camera with a Canon 24-70 lens in front of a bay" width="640" height="360" loading="lazy" decoding="async">
+              <span class="pill more-pill"><span aria-hidden="true">▶</span><span class="es">Ver video</span><span class="en">Watch video</span></span>
+            </span>
+            <span class="more-body">
+              <span class="more-title"><span class="es">¿Deberías comprar este lente?</span><span class="en">Should you buy this lens?</span></span>
+              <span class="more-text"><span class="es">Edición completa para un creador de contenido, de principio a fin, pensada para mantener la atención desde el primer segundo.</span><span class="en">Full edit for a content creator, start to finish, built to hold attention from the very first second.</span></span>
+            </span>
+            <span class="sr-only"><span class="es">: ¿Deberías comprar este lente?, en YouTube (se abre en una pestaña nueva)</span><span class="en">: Should you buy this lens?, on YouTube (opens in a new tab)</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Sobre mí -->
+    <section class="about" id="sobre-mi" aria-labelledby="about-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="about-title"><span class="ln es">Sobre mí</span><span class="ln en">About</span></h2>
+      </div>
+
+      <div class="about-main">
+        <!-- RETRATO OCULTO: quitar "hidden" cuando haya foto (img/retrato.jpg) -->
+        <figure class="about-portrait" data-reveal hidden>
+          <div class="portrait-ph">
+            <!-- IMG retrato: sustituir por <img src="img/retrato.jpg"> -->
+            <span class="portrait-label"><span class="es">Retrato</span><span class="en">Portrait</span></span>
+          </div>
+          <figcaption class="about-name">Juan Camilo Antolinez M.</figcaption>
+        </figure>
+
+        <div class="about-copy">
+          <p class="about-lead" data-reveal><span class="es">Me adapto a cada formato, proyecto y equipo.</span><span class="en">I adapt to every format, project and team.</span></p>
+          <p class="about-text" data-reveal>
+            <span class="es">Me integro como parte del grupo desde el primer día. Lo que más destacan mis clientes y las personas con las que he colaborado es mi buen ojo: criterio visual para decidir qué mostrar y cómo. Se nota en las piezas que he producido y también en mi contenido personal.</span>
+            <span class="en">I join in as part of the group from day one. What my clients and collaborators mention most is my good eye: the visual judgment to decide what to show and how. It shows in the pieces I've produced and in my personal content.</span>
+          </p>
         </div>
       </div>
 
-      <div>
-        <div class="mono lbl"><span class="es">Formación más reciente</span><span class="en">Most recent education</span></div>
-        <div class="row first" style="border-bottom:1px solid var(--line)">
-          <span class="mono" style="color:var(--muted)">2025 — 2026</span>
-          <div><div class="t"><span class="es">Máster en Comunicación y Producción Audiovisual</span><span class="en">Master's in Audiovisual Communication and Production</span></div><div class="s">ESDESIGN Barcelona · online</div></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="mono lbl"><span class="es">Experiencia</span><span class="en">Experience</span></div>
-        <div class="exTop">
-          <span class="mono" style="color:var(--accent-d)"><span class="es">Más reciente · Freelance · Septiembre 2026</span><span class="en">Most recent · Freelance · September 2026</span></span>
-          <h3 class="dsp"><span class="es">Videógrafo y editor de boda</span><span class="en">Wedding videographer and editor</span></h3>
-          <p><span class="es">Proyecto 360: de la preproducción a la entrega. Cubrí la ceremonia como videógrafo y me encargué de la posproducción completa: edición, color, música, VFX y 3 Reels.</span><span class="en">360 project: from pre-production to delivery. I filmed the ceremony as videographer and handled the full post-production: editing, color, music, VFX and 3 Reels.</span></p>
-        </div>
-        <div class="exList">
-          <div class="row">
-            <span class="mono" style="color:var(--muted)">Freelance</span>
-            <div><div class="t"><span class="es">Editor de video para un creador de YouTube en Australia</span><span class="en">Video editor for a YouTube creator in Australia</span></div><div class="s"><span class="es">7-8 videos, incluido un curso vendido en Hotmart: edición, color básico, motion graphics básicos y efectos de sonido.</span><span class="en">7-8 videos, including a course sold on Hotmart: editing, basic color grading, basic motion graphics and sound effects.</span></div></div>
-          </div>
-          <div class="row">
-            <span class="mono" style="color:var(--muted)">Freelance</span>
-            <div><div class="t"><span class="es">Contenido para redes de varios clientes</span><span class="en">Social content for several clients</span></div><div class="s"><span class="es">Videografía, composición y edición, aprendidas por mi cuenta.</span><span class="en">Videography, composition and editing, self-taught.</span></div></div>
+      <!-- CV OCULTO: se usará más adelante; quitar "hidden" para mostrarlo -->
+      <div class="about-cv" hidden>
+        <div class="about-row" data-reveal>
+          <h3 class="about-h"><span class="es">Formación más reciente</span><span class="en">Most recent education</span></h3>
+          <div class="about-row-body">
+            <article class="exp">
+              <p class="exp-kicker">2025 — 2026</p>
+              <p class="exp-title"><span class="es">Máster en Comunicación y Producción Audiovisual</span><span class="en">Master's in Audiovisual Communication and Production</span></p>
+              <p class="exp-text">ESDESIGN Barcelona · online</p>
+            </article>
           </div>
         </div>
-        <p class="srf ig-note"><span class="es">También creo contenido personal, que comparto en mi cuenta de Instagram: </span><span class="en">I also create personal content, which I share on my Instagram account: </span><a href="https://www.instagram.com/juancam.fm/" target="_blank" rel="noopener" class="ulink" style="color:var(--accent-d)">@juancam.fm</a></p>
-      </div>
 
-      <div class="toolsWrap">
-        <div class="tools" style="border-bottom:0">
-          <span class="mono" style="color:var(--muted)"><span class="es">Herramientas</span><span class="en">Tools</span></span>
-          <span>DaVinci Resolve · Final Cut Pro · Logic Pro · Premiere Pro</span>
+        <div class="about-row" data-reveal>
+          <h3 class="about-h"><span class="es">Experiencia</span><span class="en">Experience</span></h3>
+          <div class="about-row-body">
+            <article class="exp exp-featured">
+              <p class="exp-kicker"><span class="es">Más reciente · Freelance · Septiembre 2026</span><span class="en">Most recent · Freelance · September 2026</span></p>
+              <h4 class="exp-title"><span class="es">Videógrafo y editor de boda</span><span class="en">Wedding videographer and editor</span></h4>
+              <p class="exp-text"><span class="es">Proyecto 360: de la preproducción a la entrega. Cubrí la ceremonia como videógrafo y me encargué de la posproducción completa: edición, color, música, VFX y 3 Reels.</span><span class="en">360 project: from pre-production to delivery. I filmed the ceremony as videographer and handled the full post-production: editing, color, music, VFX and 3 Reels.</span></p>
+            </article>
+            <article class="exp">
+              <p class="exp-kicker">Freelance</p>
+              <h4 class="exp-title"><span class="es">Editor de video para un creador de YouTube en Australia</span><span class="en">Video editor for a YouTube creator in Australia</span></h4>
+              <p class="exp-text"><span class="es">7-8 videos, incluido un curso vendido en Hotmart: edición, color básico, motion graphics básicos y efectos de sonido.</span><span class="en">7-8 videos, including a course sold on Hotmart: editing, basic color grading, basic motion graphics and sound effects.</span></p>
+            </article>
+            <article class="exp">
+              <p class="exp-kicker">Freelance</p>
+              <h4 class="exp-title"><span class="es">Contenido para redes de varios clientes</span><span class="en">Social content for several clients</span></h4>
+              <p class="exp-text"><span class="es">Videografía, composición y edición, aprendidas por mi cuenta.</span><span class="en">Videography, composition and editing, self-taught.</span></p>
+            </article>
+          </div>
         </div>
-        <div class="tools" style="border-top:1px solid var(--line);margin-top:0">
-          <span class="mono" style="color:var(--muted)"><span class="es">Equipo</span><span class="en">Gear</span></span>
-          <span>DJI Osmo Pocket 4</span>
+
+        <div class="about-row" data-reveal>
+          <h3 class="about-h"><span class="es">Herramientas</span><span class="en">Tools</span></h3>
+          <div class="about-row-body">
+            <p class="about-list">DaVinci Resolve · Final Cut Pro · Logic Pro · Premiere Pro</p>
+          </div>
+        </div>
+
+        <div class="about-row" data-reveal>
+          <h3 class="about-h"><span class="es">Equipo</span><span class="en">Gear</span></h3>
+          <div class="about-row-body">
+            <p class="about-list">DJI Osmo Pocket 4</p>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="contact-block">
+        <h2 class="contact-title" id="contact-title"><span class="ln es">Hablemos</span><span class="ln en">Let's talk</span></h2>
+
+        <div class="contact-grid">
+          <div class="contact-main">
+            <a class="contact-mail" href="mailto:juancantolinez14@gmail.com"><span class="contact-mail-t">juancantolinez14@gmail.com</span></a>
+            <a class="btn btn-pill contact-cta" href="mailto:juancantolinez14@gmail.com"><span class="es">Escríbeme</span><span class="en">Write to me</span><span aria-hidden="true">↗</span></a>
+          </div>
+
+          <ul class="contact-links">
+            <li>
+              <a class="cl" href="https://www.instagram.com/juancam.fm/" target="_blank" rel="noopener">
+                <span class="cl-name">Instagram</span>
+                <span class="cl-val">@juancam.fm <span aria-hidden="true">↗</span></span>
+                <span class="sr-only"><span class="es">(se abre en una pestaña nueva)</span><span class="en">(opens in a new tab)</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="cl" href="https://www.linkedin.com/in/juanantolinez/" target="_blank" rel="noopener">
+                <span class="cl-name">LinkedIn</span>
+                <span class="cl-val">juanantolinez <span aria-hidden="true">↗</span></span>
+                <span class="sr-only"><span class="es">(se abre en una pestaña nueva)</span><span class="en">(opens in a new tab)</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="cl" href="https://www.youtube.com/@JuancantoM" target="_blank" rel="noopener">
+                <span class="cl-name">YouTube</span>
+                <span class="cl-val">@JuancantoM <span aria-hidden="true">↗</span></span>
+                <span class="sr-only"><span class="es">(se abre en una pestaña nueva)</span><span class="en">(opens in a new tab)</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="foot-copy">© 2026 Juan Camilo Antolinez M.</p>
+    <a class="to-top" href="#inicio"><span class="es">Volver arriba</span><span class="en">Back to top</span> <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <!-- ===== SELECTOR DE VISTA DE PROYECTOS — TEMPORAL, quitar al elegir (también en css/style.css y js/main.js) ===== -->
+  <div class="palette-picker">
+    <div class="pp-group" role="group" aria-label="Vista de proyectos / Projects view">
+      <span class="pp-label" aria-hidden="true"><span class="es">Proyectos</span><span class="en">Projects</span></span>
+      <button type="button" class="pp-btn pp-txt" data-projects-set="zoom" aria-pressed="true" aria-label="Projects: Zoom view" data-label-es="Proyectos: vista Zoom" data-label-en="Projects: Zoom view"><span aria-hidden="true">Zoom</span></button>
+      <button type="button" class="pp-btn pp-txt" data-projects-set="lista" aria-pressed="false" aria-label="Projects: List view" data-label-es="Proyectos: vista Lista" data-label-en="Projects: List view"><span aria-hidden="true"><span class="es">Lista</span><span class="en">List</span></span></button>
     </div>
   </div>
-</section>
+  <!-- ===== fin SELECTOR — TEMPORAL ===== -->
 
-<section id="contacto" class="contact">
-  <h2 class="dsp"><span class="es">Hablemos</span><span class="en">Let's talk</span></h2>
-  <div class="cRow">
-    <div class="cMail">
-      <span class="mono">Email</span>
-      <a class="dsp" href="mailto:juancantolinez14@gmail.com">juancantolinez14@gmail.com</a>
-    </div>
-    <div class="cIg">
-      <span class="mono">Instagram</span>
-      <a href="https://www.instagram.com/juancam.fm/" target="_blank" rel="noopener">@juancam.fm ↗</a>
-    </div>
-  </div>
-  <a class="mono cBtn" href="mailto:juancantolinez14@gmail.com"><span class="es">Escríbeme ↗</span><span class="en">Write to me ↗</span></a>
-  <div class="mono cFoot">
-    <span>© 2026 Juan Camilo Antolinez M.</span>
-    <a href="#top"><span class="es">Volver arriba ↑</span><span class="en">Back to top ↑</span></a>
-  </div>
-</section>
-
-</main>
-
-<dialog id="lb" aria-label="Video">
-  <div class="lbIn">
-    <button class="mono lbX" type="button" id="lbClose"><span class="es">Cerrar ✕</span><span class="en">Close ✕</span></button>
-    <div class="lbFrame" id="lbFrame"></div>
-    <a class="mono lbOpen ulink" id="lbOpen" href="#" target="_blank" rel="noopener"><span class="es">¿No carga? Abrir en una pestaña nueva ↗</span><span class="en">Not loading? Open in a new tab ↗</span></a>
-  </div>
-</dialog>
-
-<script>
-(function(){
-  var root=document.documentElement;
-
-  /* ---------- idioma ES / EN ---------- */
-  function setLang(l){
-    root.setAttribute('data-lang',l);root.setAttribute('lang',l);
-    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-lang')===l))});
-    try{localStorage.setItem('lang',l)}catch(e){}
-  }
-  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-  setLang(saved==='en'||saved==='es'?saved:'es');
-  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set-lang'))})});
-
-  /* ---------- reproductor en ventana ---------- */
-  var dlg=document.getElementById('lb'),frame=document.getElementById('lbFrame'),openA=document.getElementById('lbOpen');
-  function closeLb(){frame.innerHTML='';if(dlg.open)dlg.close()}
-  document.getElementById('lbClose').addEventListener('click',closeLb);
-  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('lbIn'))closeLb()});
-  dlg.addEventListener('close',function(){frame.innerHTML=''});
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[data-embed]');
-    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0||typeof dlg.showModal!=='function')return;
-    e.preventDefault();
-    frame.className='lbFrame'+(a.getAttribute('data-ratio')==='v'?' v':'');
-    var f=document.createElement('iframe');
-    f.src=a.getAttribute('data-embed');
-    f.title=a.getAttribute('data-title')||'Video';
-    f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';
-    f.setAttribute('allowfullscreen','');
-    frame.innerHTML='';frame.appendChild(f);
-    openA.href=a.getAttribute('href');
-    dlg.showModal();
-  });
-
-  /* ---------- feed de Instagram (Behold) ---------- */
-  var FEED='https://feeds.behold.so/GkqtkWEOlePcAt71Etzn';
-  var SNAP=[{"permalink": "https://www.instagram.com/reel/DfxjZxdMA3s/", "mediaType": "VIDEO", "caption": "El sonido de la Panatta es 🤤…\n\nReenvíaselo a quien no hizo espalda esta semana 😜", "sizes": {"medium": {"mediaUrl": "https://hop.behold.pictures/eyJ1IjoiM0NRVVoyTWdtbWV0UGE4YjBtTVpvNDFPd083MiIsImYiOiJHa3F0a1dFT2xlUGNBdDcxRXR6biIsInAiOiIxODExMDI5NzA2OTIwNTk5OCIsImgiOiIxbWNwZ2V3In0.jpg?class=squareMedium"}}}, {"permalink": "https://www.instagram.com/reel/DfiODensjAA/", "mediaType": "VIDEO", "caption": "De lunes 😝", "sizes": {"medium": {"mediaUrl": "https://hop.behold.pictures/eyJ1IjoiM0NRVVoyTWdtbWV0UGE4YjBtTVpvNDFPd083MiIsImYiOiJHa3F0a1dFT2xlUGNBdDcxRXR6biIsInAiOiIxNzk4Mjk0NzQ0MjEzNDg3NSIsImgiOiIxYThxdnozIn0.jpg?class=squareMedium"}}}, {"permalink": "https://www.instagram.com/reel/DeXW0IkMper/", "mediaType": "VIDEO", "caption": "24 Horas en Roma 🇮🇹🍝", "sizes": {"medium": {"mediaUrl": "https://hop.behold.pictures/eyJ1IjoiM0NRVVoyTWdtbWV0UGE4YjBtTVpvNDFPd083MiIsImYiOiJHa3F0a1dFT2xlUGNBdDcxRXR6biIsInAiOiIxODEyODAzODgxMDg0NTk1NCIsImgiOiIxaXBoNnlqIn0.jpg?class=squareMedium"}}}, {"permalink": "https://www.instagram.com/p/Dd9cULnDNLz/", "mediaType": "CAROUSEL_ALBUM", "caption": "Algunos stills de mi último viaje con mi familia 😜😜", "sizes": {"medium": {"mediaUrl": "https://hop.behold.pictures/eyJ1IjoiM0NRVVoyTWdtbWV0UGE4YjBtTVpvNDFPd083MiIsImYiOiJHa3F0a1dFT2xlUGNBdDcxRXR6biIsInAiOiIxODAxNTQyMzc5NDc0NTE2NSIsImgiOiIxdDZ4aXVrIn0.jpg?class=squareMedium"}}}, {"permalink": "https://www.instagram.com/reel/DdEx4IYMKJ_/", "mediaType": "VIDEO", "caption": "Me escapé con mi mamá todo el día a una cala e hice estas postales 🏖️", "sizes": {"medium": {"mediaUrl": "https://hop.behold.pictures/eyJ1IjoiM0NRVVoyTWdtbWV0UGE4YjBtTVpvNDFPd083MiIsImYiOiJHa3F0a1dFT2xlUGNBdDcxRXR6biIsInAiOiIxODEyODUzMTIyNzc4NTA2MCIsImgiOiIxN3ludnNvIn0.jpg?class=squareMedium"}}}, {"permalink": "https://www.instagram.com/reel/Dc07bQNSFIC/", "mediaType": "VIDEO", "caption": "Blinded by the lights 🎇🔥🔥What a Night!!", "sizes": {"medium": {"mediaUrl": "https://hop.behold.pictures/eyJ1IjoiM0NRVVoyTWdtbWV0UGE4YjBtTVpvNDFPd083MiIsImYiOiJHa3F0a1dFT2xlUGNBdDcxRXR6biIsInAiOiIxODExMjgxNDQ3Mzc5NTk1OCIsImgiOiIxbXJjazR6In0.jpg?class=squareMedium"}}}];
-  var grid=document.getElementById('igGrid');
-  var ICON_PLAY='<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#121211"/></svg>';
-  var ICON_CAR='<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="3.5" width="8.5" height="8.5" fill="none" stroke="#121211" stroke-width="1.4"/><path d="M4 1.5h8.5V10" fill="none" stroke="#121211" stroke-width="1.4"/></svg>';
-  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function render(posts,live){
-    var list=(posts||[]).slice(0,6);
-    if(!list.length){fallback();return}
-    grid.innerHTML=list.map(function(p){
-      var img=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.img||p.thumbnailUrl||'';
-      var cap=(p.caption||'').replace(/\s+/g,' ').trim();
-      var alt=cap?cap.slice(0,100):'Publicación de Instagram';
-      var type=p.mediaType||p.type;
-      var badge=type==='VIDEO'?ICON_PLAY:(type==='CAROUSEL_ALBUM'?ICON_CAR:'');
-      return '<a class="igTile" href="'+esc(p.permalink)+'" target="_blank" rel="noopener" aria-label="'+esc(alt)+' — Instagram"><img src="'+esc(img)+'" alt="'+esc(alt)+'" loading="lazy">'+(badge?'<span class="igBadge">'+badge+'</span>':'')+'</a>';
-    }).join('');
-  }
-  function fallback(){
-    grid.innerHTML='<p class="igNote mono"><span class="es">No se pudo cargar el feed. Míralo directamente en Instagram.</span><span class="en">The feed could not be loaded. See it directly on Instagram.</span></p>';
-  }
-  render(SNAP,false);
-  if(window.fetch){
-    fetch(FEED,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&d.posts&&d.posts.length)render(d.posts,true)}).catch(function(){});
-  }
-})();
-</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" onerror="document.documentElement.classList.remove('js-anim')"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" onerror="document.documentElement.classList.remove('js-anim')"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js?v=20261209e"></script>
 </body>
 </html>
