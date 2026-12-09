@@ -1,0 +1,929 @@
+/* ==========================================================================
+   Portfolio — Juan Camilo Antolinez M. · Primera pantalla (hero)
+   ========================================================================== */
+
+/* --- Tipografía: SF Pro (la del sistema en Apple, sin alojarla: licencia de Apple) y, en el resto de sistemas, Inter Tight (Google Fonts,
+   se carga desde el <head>). Estilo tipo Apple Music: titulares en 800, minúsculas y tracking negativo; etiquetas en semibold. --- */
+
+/* --- Variables de marca y paletas ----------------------------------------
+   Todo color de la página sale de las variables semánticas de abajo.
+   Los 4 colores de marca (--c-*) solo se usan dentro de las paletas.
+   Cambiar de paleta = cambiar data-palette="oscura|clara" en <html> (por defecto, oscura).
+   Compatibilidad: color-mix requiere Safari 16.2+, Chrome 111+, Firefox 113+. */
+:root {
+  --c-light: #F5F5F5;
+  --c-dark: #201F29;
+  --c-orange: #FAA942;   /* color principal en BLOQUES grandes */
+  --c-blue: #044389;
+
+  /* Derivados comunes (se recalculan con cada paleta, porque viven en el mismo elemento <html>) */
+  --ink-soft: color-mix(in srgb, var(--ink) 75%, var(--bg));        /* texto secundario */
+  --line: color-mix(in srgb, var(--ink) 18%, transparent);          /* separadores de 1px */
+  --header-bg: color-mix(in srgb, var(--bg) 82%, transparent);      /* cabecera al hacer scroll */
+  --lang-hover: color-mix(in srgb, var(--ink) 8%, transparent);     /* fondo (pista) del selector de idioma */
+  --lang-thumb: color-mix(in srgb, var(--ink) 18%, transparent);    /* "thumb" deslizante del idioma activo */
+  --tip-bg: color-mix(in srgb, var(--block) 92%, transparent);      /* aviso de idioma */
+  --glow-soft: color-mix(in srgb, var(--glow) 26%, transparent);    /* brillo del tilt */
+  --tint: color-mix(in srgb, var(--ink) 6%, transparent);           /* plano suave de tarjetas y bloques */
+  --panel-bg: color-mix(in srgb, var(--bg) 62%, transparent);       /* panel desplegable de Proyectos (Zoom) */
+  --shade: color-mix(in srgb, color-mix(in srgb, var(--block-2) 35%, var(--scrim)) 90%, transparent);   /* velo inferior de la vista Zoom */
+  --shade-mid: color-mix(in srgb, var(--shade) 78%, transparent);
+  --label-ink: var(--ink-soft);                                     /* etiqueta del hero */
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Tight", system-ui, sans-serif;
+  --font-label: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Tight", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Tight", system-ui, sans-serif;
+
+  --gutter: 40px;
+  --header-h: 80px;
+  --track: 0.01em;          /* etiquetas: seguimiento casi neutro */
+
+  /* Título del hero ("mi portfolio" / "my portfolio", 800, tracking -0.05em, hueco de 0.2em entre palabras): el tamaño de fuente es el ancho útil
+     dividido entre --name-fit, el ancho (em) de la fila más larga ("my portfolio"). Medido en Chrome headless (getBoundingClientRect, con las
+     letras ya separadas en spans): SF Pro Heavy 5.195em, Inter Tight 800 5.245em. Un único valor para las dos fuentes, con margen para la
+     diferencia: el título llena ~98% (SF) y ~99% (Inter Tight) del ancho útil, sin desbordar. Si cambia la fuente, el peso o el tracking, volver a medir. */
+  --name-fit: 5.3;
+  /* Móvil: ancho (em) de "portfolio", la palabra más larga (SF 3.605, Inter Tight 3.627); las dos líneas comparten tamaño */
+  --name-fit-m: 3.66;
+}
+/* "mi portfolio" es más corta que "my portfolio" (SF 4.891em, Inter Tight 4.934em): en español el título se mide con su propia fila para llenar el ancho también */
+html[data-lang="es"] { --name-fit: 5.0; }
+
+/* Paleta Oscura (por defecto), azul dominante. Fondo #201F29, texto #F5F5F5; bloques grandes en azul #044389 con texto claro
+   (block-ink/block 8.9); naranja como acento (accent/bg 8.4). Los bloques son suaves: esquinas redondeadas y sin línea de contorno;
+   el degradado del panel de vídeo va de un azul más claro a #044389. */
+html[data-palette="oscura"] {
+  --bg: var(--c-dark);
+  --ink: var(--c-light);
+  --block: var(--c-blue);
+  --block-ink: var(--c-light);
+  --block-1: color-mix(in srgb, var(--c-blue) 80%, var(--c-light));   /* panel de vídeo: de azul más claro a #044389 */
+  --block-2: var(--c-blue);
+  --thumb: var(--c-blue);
+  --accent: var(--c-orange);
+  --accent-ink: var(--c-dark);
+  --label-ink: var(--c-orange);
+  --pill-bg: var(--c-light);
+  --pill-ink: var(--c-dark);
+  --pill-hover-bg: var(--c-orange);
+  --pill-hover-ink: var(--c-dark);
+  --glow: var(--c-light);
+  --scrim: var(--c-dark);                                             /* velo oscuro sobre imágenes */
+  --accent-on-img: var(--c-orange);                                   /* acento para texto pequeño sobre el velo oscuro de las imágenes (8.4) */
+}
+
+/* PALETA CLARA — sin uso de momento, por si se recupera (la página va fija en la oscura: data-palette="oscura" en <html>; para volver a usarla,
+   poner data-palette="clara" o recuperar un selector). Paleta Clara azul. Como la oscura (azul dominante en bloques, naranja como acento) pero con fondo claro #F5F5F5 y texto #201F29.
+   Contrastes: ink/bg 14.9, ink-soft/bg 6.9, block-ink/block 8.9. El azul se distingue bien del fondo claro (8.9).
+   --accent es un naranja tostado (naranja 40% + #201F29 = #775633) para TEXTO pequeño y foco: accent/bg 6.1 (el naranja puro da 1.9).
+   El naranja puro solo va como relleno de la pastilla en hover (con texto #201F29: 8.4). */
+html[data-palette="clara"] {
+  --bg: var(--c-light);
+  --ink: var(--c-dark);
+  --block: var(--c-blue);
+  --block-ink: var(--c-light);
+  --block-1: var(--c-blue);                                           /* panel de vídeo: de #044389 a un azul más oscuro */
+  --block-2: color-mix(in srgb, var(--c-blue) 55%, var(--c-dark));
+  --thumb: var(--c-blue);
+  --accent: color-mix(in srgb, var(--c-orange) 40%, var(--c-dark));
+  --accent-ink: var(--c-light);
+  --label-ink: var(--accent);
+  --pill-bg: var(--c-light);
+  --pill-ink: var(--c-dark);
+  --pill-hover-bg: var(--c-orange);
+  --pill-hover-ink: var(--c-dark);
+  --glow: var(--c-orange);
+  --scrim: var(--c-dark);                                             /* velo oscuro sobre imágenes */
+  --accent-on-img: var(--c-orange);                                   /* el acento de esta paleta (tostado) no se lee sobre el velo oscuro: aquí va el naranja */
+}
+
+/* Respaldo sin color-mix (Safari < 16.2, Chrome < 111, Firefox < 113): los mismos valores ya mezclados, por paleta.
+   Las variables personalizadas no admiten "valor de reserva" en cascada, por eso va en @supports not.
+   Si se cambia un color de marca, recalcular estos valores. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  html[data-palette="oscura"] {
+    --ink-soft: rgb(192, 192, 194);
+    --line: rgba(245, 245, 245, 0.18);
+    --header-bg: rgba(32, 31, 41, 0.82);
+    --lang-hover: rgba(245, 245, 245, 0.08);
+    --lang-thumb: rgba(245, 245, 245, 0.18);
+    --tip-bg: rgba(4, 67, 137, 0.92);
+    --glow-soft: rgba(245, 245, 245, 0.26);
+    --tint: rgba(245, 245, 245, 0.06);
+    --panel-bg: rgba(32, 31, 41, 0.62);
+    --block-1: rgb(52, 103, 159);
+    --shade: rgba(22, 44, 75, 0.9);
+    --shade-mid: rgba(22, 44, 75, 0.7);
+  }
+  html[data-palette="clara"] {
+    --ink-soft: rgb(85, 85, 92);
+    --line: rgba(32, 31, 41, 0.18);
+    --header-bg: rgba(245, 245, 245, 0.82);
+    --lang-hover: rgba(32, 31, 41, 0.08);
+    --lang-thumb: rgba(32, 31, 41, 0.18);
+    --tip-bg: rgba(4, 67, 137, 0.92);
+    --glow-soft: rgba(250, 169, 66, 0.26);
+    --tint: rgba(32, 31, 41, 0.06);
+    --panel-bg: rgba(245, 245, 245, 0.62);
+    --block-2: rgb(17, 51, 94);
+    --accent: #775633;
+    --shade: rgba(27, 38, 60, 0.9);
+    --shade-mid: rgba(27, 38, 60, 0.7);
+  }
+}
+
+/* --- Base ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  overflow-x: clip;   /* clip (no hidden): hidden convertiría <html>/<body> en contenedor de scroll y rompería position:sticky de la vista Zoom. Safari < 16 lo ignora */
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+html.menu-open { overflow: hidden; }
+
+/* [hidden] manda siempre sobre cualquier display de las clases (secciones/bloques apagados: #reels y el CV de Sobre mí) */
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* Lenis (CSS recomendado): sin scroll-behavior nativo mientras Lenis anima, y los paneles con data-lenis-prevent se desplazan solos */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Bilingüe: se oculta el idioma que no está activo */
+html[data-lang="es"] .en,
+html[data-lang="en"] .es { display: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; left: var(--gutter); top: 8px; z-index: 200;
+  padding: 10px 14px; background: var(--ink); color: var(--bg);
+  font-family: var(--font-label); font-weight: 600; font-size: 12px; letter-spacing: var(--track);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Estilo común de las etiquetas: minúsculas de frase en semibold, como la interfaz de Apple Music */
+.label, .nav a, .menu-btn, .pill, .kicker, .reels-label, .lang-tip {
+  font-family: var(--font-label); font-weight: 600;
+  letter-spacing: var(--track);
+}
+
+/* --- Cabecera ------------------------------------------------------------ */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  border-bottom: 1px solid transparent;
+  transition: background-color .4s ease, border-color .4s ease;
+}
+.site-header.is-scrolled,
+html.menu-open .site-header {
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+html.menu-open .site-header { background: var(--bg); }
+
+.header-bar {
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.logo {
+  display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; justify-self: start;
+  font-family: var(--font-display); font-weight: 800; text-transform: lowercase; letter-spacing: -0.03em; font-size: 15px;
+}
+
+.nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+.nav a {
+  position: relative; display: inline-block;
+  font-size: 14px; padding: 14px 0; white-space: nowrap;   /* 44px de alto */
+}
+/* Subrayado de acento que crece de izquierda a derecha */
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .45s cubic-bezier(.65, 0, .35, 1);
+}
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+
+.header-end { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+/* Selector de idioma: píldora segmentada suave (sin borde) con banderas redondas. El "thumb" desliza con html[data-lang], que ya está puesto antes del
+   primer pintado (sin animación en la carga). Cada botón mide 44x44 (objetivo táctil); la bandera es de 22px */
+.lang {
+  position: relative; display: flex; padding: 2px;
+  background: var(--lang-hover); border-radius: 999px;
+}
+.lang-thumb {
+  position: absolute; left: 2px; top: 2px; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--lang-thumb);
+  transition: transform .4s cubic-bezier(.65, 0, .35, 1);
+}
+html[data-lang="es"] .lang-thumb { transform: translateX(44px); }
+.lang-btn {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  opacity: .55; transition: opacity .3s ease;
+}
+.lang-btn:hover, .lang-btn:focus-visible, .lang-btn[aria-pressed="true"] { opacity: 1; }
+.lang-btn:focus-visible { outline-offset: 1px; }
+.flag { display: block; width: 22px; height: 22px; border-radius: 50%; }
+
+/* Aviso de idioma ("nubecita"): burbuja suave bajo el selector, con flechita. Posición (fixed) calculada en JS; solo la burbuja recibe clics.
+   Entra con fade + ligero desplazamiento; no ocupa sitio en el flujo (sin layout shift) */
+.lang-tip {
+  position: fixed; z-index: 110; left: 8px; top: 0;
+  --arrow-x: 40px;
+  display: flex; align-items: center; gap: 4px;
+  max-width: calc(100vw - 16px); padding: 6px 6px 6px 16px;
+  background: var(--block); background: var(--tip-bg);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--block-ink); border-radius: 18px;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .5);
+  font-size: 13px; line-height: 1.3; white-space: nowrap;
+  opacity: 0; transform: translateY(-6px);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+.lang-tip.is-in { opacity: 1; transform: none; }
+/* Flechita hacia arriba (triángulo fuera de la burbuja, para no duplicar la transparencia), alineada con la bandera del otro idioma */
+.lang-tip::before {
+  content: ""; position: absolute; top: -8px; left: var(--arrow-x); width: 18px; height: 8px; margin-left: -9px;
+  background: inherit; clip-path: polygon(50% 0, 0 100%, 100% 100%);
+}
+.lang-tip-text { padding: 6px 0; font-weight: inherit; }   /* p tiene font-weight 400 por la regla global */
+.lang-tip-x {
+  position: relative; flex: none; display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  opacity: .75; transition: opacity .3s ease, background-color .3s ease;
+}
+.lang-tip-x::after { content: ""; position: absolute; inset: -8px; }   /* zona táctil de 44px */
+.lang-tip-x:hover, .lang-tip-x:focus-visible { opacity: 1; background: rgba(245, 245, 245, .16); background: color-mix(in srgb, var(--block-ink) 16%, transparent); }
+.lang-tip :focus-visible { outline-color: var(--block-ink); outline-offset: 0; }
+
+.menu-btn { display: none; min-height: 44px; padding: 0 4px 0 8px; font-size: 14px; }
+.m-open { display: none; }
+html.menu-open .m-open { display: inline; }
+html.menu-open .m-closed { display: none; }
+
+/* --- Menú móvil a pantalla completa -------------------------------------- */
+.menu-panel {
+  position: fixed; inset: 0; z-index: 90;
+  padding: calc(var(--header-h) + 24px) var(--gutter) 40px;
+  background: var(--bg);
+  display: none; flex-direction: column; justify-content: center;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path .7s cubic-bezier(.76, 0, .24, 1), visibility 0s linear .7s;
+}
+.menu-panel.is-open {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path .7s cubic-bezier(.76, 0, .24, 1), visibility 0s;
+}
+.menu-panel nav { display: flex; flex-direction: column; }
+.menu-panel a {
+  font-family: var(--font-display); font-weight: 800; text-transform: lowercase; letter-spacing: -0.035em;
+  font-size: clamp(36px, 11vw, 64px);
+  line-height: 1.1;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.16, 1, .3, 1), color .25s ease;
+}
+.menu-panel a:last-child { border-bottom: 1px solid var(--line); }
+.menu-panel.is-open a {
+  opacity: 1; transform: none;
+  transition-delay: calc(.25s + var(--i) * .07s), calc(.25s + var(--i) * .07s), 0s;
+}
+.menu-panel a:hover { color: var(--accent); }
+
+/* --- Hero ---------------------------------------------------------------- */
+.hero {
+  min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--header-h) + 24px) var(--gutter) 32px;
+  display: flex; flex-direction: column; gap: 32px;
+  container-type: inline-size;      /* el nombre gigante se mide con cqw */
+}
+.label { font-size: 14px; line-height: 1.4; color: var(--label-ink); }
+.label-role { white-space: nowrap; }   /* el rol no se parte */
+
+/* Título gigante ("mi portfolio" / "my portfolio"): ocupa todo el ancho útil del hero. Cada idioma es un <span class="es|en"> con su .row.
+   Va centrado verticalmente en el hero (la etiqueta arriba) */
+.name {
+  margin-block: auto;                      /* centrado vertical en el espacio libre del hero */
+  font-family: var(--font-display); font-weight: 800; text-transform: lowercase;
+  font-size: calc((100vw - 2 * var(--gutter)) / var(--name-fit));   /* respaldo sin container query units (Safari < 16): misma variable, así sigue la fuente activa */
+  font-size: calc(100cqw / var(--name-fit));
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  transform-origin: top left;
+  position: relative; z-index: 1;
+}
+/* Desktop: una sola fila con las dos palabras */
+.name .es, .name .en { display: block; }   /* el idioma inactivo lo oculta la regla global (más específica) */
+.name .row { display: flex; gap: 0.2em; }
+.name .line {
+  display: block; white-space: nowrap; flex-shrink: 0;
+  overflow: hidden;                     /* máscara de la intro */
+  padding: 0.08em 0.05em 0.24em 0;      /* abajo, hueco para los descendentes ("p", "y"); a la derecha, el del tracking negativo de la última letra */
+  margin: -0.08em 0 -0.24em;
+}
+.name .ch { display: inline-block; }
+
+/* --- Vídeo destacado ----------------------------------------------------- */
+.featured { padding: 0 var(--gutter); }
+
+.video-panel {
+  position: relative; display: block; overflow: hidden;
+  height: 70vh; height: 70svh; min-height: 420px;
+  background: var(--block);
+  border-radius: 18px; isolation: isolate;
+}
+/* Fondo placeholder; es más alto que el panel para el parallax interno */
+.video-bg {
+  position: absolute; left: 0; right: 0; top: -12%; height: 124%;
+  background: linear-gradient(160deg, var(--block-1, var(--block)) 30%, var(--block-2) 100%);
+  will-change: transform;
+}
+.video-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pill {
+  position: absolute; left: 24px; bottom: 24px;
+  display: inline-flex; align-items: center; gap: 12px;
+  min-height: 44px; padding: 0 22px;
+  font-size: 14px;
+  background: var(--pill-bg); color: var(--pill-ink); border-radius: 999px;
+  transition: background-color .3s ease, color .3s ease;
+}
+.video-panel:hover .pill, .video-panel:focus-visible .pill {
+  background: var(--pill-hover-bg); color: var(--pill-hover-ink);
+}
+
+.featured-meta {
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 16px;
+  padding: 32px 0 clamp(56px, 7vw, 96px);   /* la sección siguiente (Proyectos) ya aporta su propio aire superior + línea */
+}
+.kicker { grid-column: 1 / -1; font-size: 14px; color: var(--accent); }
+.featured-title {
+  grid-column: 1 / span 6;
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; font-size: clamp(30px, 3vw, 40px); line-height: 1.1;
+}
+.featured-text { grid-column: 8 / -1; max-width: 46ch; font-size: 19px; font-weight: 400; color: var(--ink-soft); }
+
+/* --- Reels --------------------------------------------------------------- */
+.reels { padding: 0 var(--gutter) 120px; }
+.reels-label { font-size: 14px; color: var(--accent); margin-bottom: 24px; }
+.reels-grid {
+  --thumb-w: clamp(150px, 48%, 420px);   /* ancho de la miniatura 9:16: crece con la columna (el % es del ancho de la tarjeta) */
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 24px;
+  /* 3 columnas iguales que reparten todo el ancho (de gutter a gutter, como el panel de vídeo) */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.reel-item { display: block; min-width: 0; }   /* la tarjeta ocupa la columna completa: el área de hover/tilt es la tarjeta entera */
+.reel-card {
+  position: relative; display: flex; gap: 16px; align-items: flex-start;
+  overflow: hidden; border-radius: 12px;
+  background: var(--tint);   /* plano muy suave, sin marco: así se aprecian la inclinación y el brillo */
+}
+/* Sin marco: en hover el título pasa al color de acento */
+.reel-title { transition: color .3s ease; }
+.reel-card:hover .reel-title, .reel-card:focus-visible .reel-title { color: var(--accent); }
+/* Brillo suave que sigue al cursor (posición vía --gx/--gy desde JS); también en las tarjetas de Instagram */
+.reel-card::after, .ig-card::after, .more-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), var(--glow-soft), transparent 70%);
+  opacity: 0; transition: opacity .4s ease;
+}
+.reel-card.is-tilting::after, .ig-card.is-tilting::after, .more-card.is-tilting::after { opacity: 1; }
+.reel-thumb {
+  position: relative; flex: none; width: var(--thumb-w); aspect-ratio: 9 / 16;
+  background: var(--thumb);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.reel-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-play {
+  position: relative; width: 27.4%; aspect-ratio: 1; border-radius: 50%;   /* % del ancho de la miniatura */
+  background: var(--pill-bg);
+  display: flex; align-items: center; justify-content: center;
+}
+.reel-play svg { width: 40%; height: 40%; fill: var(--pill-ink); margin-left: 4%; }
+.reel-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; font-size: clamp(22px, 1.7vw, 42px); line-height: 1.15; padding: 4px 14px 0 0; }
+
+/* Tablet: 3 columnas compactas; la miniatura pasa arriba (a todo el ancho de la tarjeta) y el título debajo */
+@media (min-width: 601px) and (max-width: 1050px) {
+  .reels-grid { gap: 16px; }
+  .reel-card { flex-direction: column; gap: 0; }
+  .reel-thumb { width: 100%; }
+  .reel-title { font-size: clamp(20px, 2.6vw, 26px); padding: 14px 16px 18px; }
+}
+/* Móvil: una columna, miniatura a la izquierda */
+@media (max-width: 600px) {
+  .reels-grid { --thumb-w: 150px; grid-template-columns: minmax(0, 1fr); }
+  .reel-title { font-size: 26px; }
+}
+
+/* --- Proyectos ----------------------------------------------------------- */
+.projects { border-top: 1px solid var(--line); padding-top: clamp(72px, 10vw, 140px); }
+.projects-head { padding: 0 var(--gutter); margin-bottom: clamp(40px, 7vw, 96px); }
+.projects-title, .ig-title { font-family: var(--font-display); font-weight: 800; text-transform: lowercase; letter-spacing: -0.045em; font-size: 12vw; line-height: 0.9; white-space: nowrap; }
+/* Máscara del revelado por letras (el JS parte cada idioma en letras; con padding para no cortar los descendentes: las minúsculas p, y, j, g necesitan margen abajo) */
+.projects-title .ln, .ig-title .ln { display: block; overflow: hidden; padding: 0.1em 0.06em 0.24em 0; margin-bottom: -0.16em; }
+.projects-title .ch, .ig-title .ch { display: inline-block; }
+
+/* Botones de proyectos (etiqueta) */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 22px;
+  font-family: var(--font-label); font-weight: 600; font-size: 14px; letter-spacing: var(--track);
+  white-space: nowrap; border: 0; border-radius: 999px;
+  transition: background-color .3s ease, color .3s ease;
+}
+.btn-pill { background: var(--pill-bg); color: var(--pill-ink); }
+.btn-pill:hover, .btn-pill:focus-visible { background: var(--pill-hover-bg); color: var(--pill-hover-ink); }
+/* Sobre el fondo de la página (no sobre imagen) la pastilla clara se perdería en la paleta clara */
+.btn-pill.on-page { background: var(--ink); color: var(--bg); }
+.btn-pill.on-page:hover, .btn-pill.on-page:focus-visible { background: var(--pill-hover-bg); color: var(--pill-hover-ink); }
+/* "Ver más": pastilla translúcida sin borde */
+.btn-more { color: var(--block-ink); background: rgba(245, 245, 245, 0.16); background: color-mix(in srgb, var(--block-ink) 16%, transparent); }
+.btn-more:hover { background: var(--block-ink); color: var(--block); }
+.btn-more:focus-visible { outline-color: var(--block-ink); }
+.pz-text .btn:focus-visible { outline-color: var(--block-ink); }
+/* "Ver más" / "Ver menos" según aria-expanded */
+.btn[aria-expanded="true"] .t-more, .btn[aria-expanded="false"] .t-less { display: none; }
+
+/* Desplegable (altura animada con grid 0fr → 1fr; sirve con y sin GSAP).
+   Cerrado: visibility:hidden para que su contenido no reciba foco. */
+.acc {
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows .5s cubic-bezier(.65, 0, .35, 1), visibility 0s linear .5s;
+}
+.acc.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .5s cubic-bezier(.65, 0, .35, 1), visibility 0s; }
+.acc-inner { min-height: 0; overflow: hidden; }
+/* Sin JS no hay forma de abrirlos: quedan abiertos y los botones se ocultan */
+html:not(.js) .acc { grid-template-rows: 1fr; visibility: visible; }
+html:not(.js) [data-acc] { display: none; }
+
+/* Ficha técnica y descripción (comunes a las dos vistas) */
+.desc { font-size: 17px; line-height: 1.6; }
+.spec { margin: 16px 0 0; display: grid; gap: 12px; }
+.spec > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); column-gap: 20px; }
+.spec dt { font-family: var(--font-label); font-weight: 600; font-size: 13px; letter-spacing: var(--track); color: var(--label-ink); padding-top: 4px; }
+.spec dd { margin: 0; font-size: 16px; line-height: 1.5; }
+
+/* Placeholder de imagen (mismo contenedor para una <img> con object-fit:cover) */
+.pm {
+  position: absolute; inset: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, var(--block-1, var(--block)) 30%, var(--block-2) 100%);
+}
+.pm img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Selector de vista (temporal): solo se muestra una */
+html:not([data-projects="lista"]) .pl { display: none; }
+html[data-projects="lista"] .pz { display: none; }
+
+/* --- Opción A · Zoom ------------------------------------------------------ */
+.pz-item { position: relative; height: 100vh; height: 100svh; }
+/* Con animación el bloque es más alto: la escena queda fija (sticky) mientras el scroll hace el zoom */
+/* Alto = escena (100svh) + recorrido en el que la escena queda fija. El ScrollTrigger termina justo cuando la escena se suelta
+   (end: "bottom bottom") con un pequeño margen de lectura: no hay tramo "muerto" en el que el scroll no mueva nada */
+.js-anim .pz-item { height: 150vh; height: 150svh; }
+.pz-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.pz-media { position: absolute; inset: 0; overflow: hidden; }
+.pz-media .pm { --pm-fs: min(70vw, 70vh); --pm-fs: min(70vw, 70svh); will-change: transform; }
+.pz-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, var(--shade) 0%, var(--shade-mid) 40%, transparent 80%);   /* algo más cerrado: con fotos claras el texto debe seguir leyéndose */
+}
+.pz-count, .pz-tag {
+  /* Solo texto, sin marco ni fondo; sombra suave para leerse sobre la imagen */
+  font-family: var(--font-label); font-weight: 600; letter-spacing: var(--track); font-size: 13px; line-height: 1.3;
+  color: var(--block-ink);
+  text-shadow: 0 1px 14px rgba(32, 31, 41, 0.55);
+  text-shadow: 0 1px 14px color-mix(in srgb, var(--scrim) 55%, transparent);
+}
+.pz-count { position: absolute; top: calc(var(--header-h) + 14px); right: var(--gutter); }
+.pz-text {
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; padding-bottom: 88px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+  color: var(--block-ink);
+}
+.pz-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.04em; font-size: clamp(32px, 6vw, 92px); line-height: 1.02; max-width: 14em; text-wrap: balance; }
+.pz-line { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.5; max-width: 36em; }
+.pz-foot { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+.pz-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.pz-panel { width: min(100%, 780px); }
+.pz-panel-body {
+  margin-top: 14px; padding: 20px 24px;
+  max-height: min(38vh, 340px); max-height: min(38svh, 340px); overflow-y: auto; overscroll-behavior: contain;
+  color: var(--ink);
+  /* Panel suave: sin marco, esquinas redondeadas y velo translúcido con desenfoque */
+  background: var(--panel-bg);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border-radius: 18px;
+}
+.pz-panel-body .spec { margin-top: 14px; }
+/* Con zoom activo el texto aparece al final del recorrido: hasta entonces no recibe clics (el foco de teclado lo muestra) */
+.js-anim .pz-item:not(.is-on) .pz-text { pointer-events: none; }
+.js-anim .pz-item:has(:focus-visible) .pz-text { pointer-events: auto; }
+.js-anim .pz-item:has(:focus-visible) .pz-text > * { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+/* Sin :has() (Safari < 15.4): el mismo efecto con :focus-within (algo más amplio, inocuo) */
+@supports not selector(:has(*)) {
+  .js-anim .pz-item:focus-within .pz-text { pointer-events: auto; }
+  .js-anim .pz-item:focus-within .pz-text > * { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+}
+
+/* --- Opción B · Lista ----------------------------------------------------- */
+.pl { --num-w: clamp(40px, 5vw, 72px); --row-gap: clamp(14px, 2vw, 28px); padding: 0 var(--gutter) 120px; }
+.pl-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.pl-row { border-top: 1px solid var(--line); }
+.pl-heading { margin: 0; font-weight: 400; }
+.pl-btn {
+  display: grid; grid-template-columns: var(--num-w) minmax(0, 1fr) auto 44px; align-items: center; column-gap: var(--row-gap);
+  width: 100%; min-height: 44px; padding: clamp(18px, 2.4vw, 34px) 0; text-align: left;
+}
+.pl-btn:focus-visible { outline-offset: -3px; }
+.pl-num { font-family: var(--font-label); font-weight: 600; font-size: 14px; letter-spacing: var(--track); color: var(--accent); }
+.pl-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; font-size: clamp(26px, 4.6vw, 68px); line-height: 1.05; text-wrap: balance; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+.pl-meta { font-family: var(--font-label); font-weight: 600; font-size: 13px; letter-spacing: var(--track); color: var(--ink-soft); text-align: right; white-space: nowrap; }
+.pl-icon { position: relative; width: 20px; height: 20px; justify-self: end; }
+.pl-icon::before, .pl-icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--accent); transition: transform .4s cubic-bezier(.65, 0, .35, 1); }
+.pl-icon::after { transform: rotate(90deg); }
+.pl-btn[aria-expanded="true"] .pl-icon::after { transform: rotate(0deg); }
+.pl-heading { transition: opacity .3s ease; }
+
+.pl-detail {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start;
+  padding: 4px 0 clamp(32px, 4vw, 56px) calc(var(--num-w) + var(--row-gap));
+}
+.pl-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--block); --pm-fs: clamp(90px, 13vw, 200px); }
+.pl-info .spec { margin-bottom: 28px; }
+.pl-info .btn { margin-top: 4px; }
+.pl-info .spec + .btn { margin-top: 0; }
+
+/* Vista previa flotante: solo se rellena y mueve con JS y puntero fino */
+.pl-preview {
+  position: fixed; left: 0; top: 0; z-index: 60;
+  width: 360px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px;
+  pointer-events: none; visibility: hidden; opacity: 0;
+}
+.pl-preview-track { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.pl-preview-slide { position: relative; flex: 1 1 0; min-height: 0; --pm-fs: 130px; }
+
+@media (hover: hover) and (pointer: fine) {
+  /* Con el cursor en la lista, las demás filas bajan de opacidad y el título activo se desplaza */
+  .pl-list:hover .pl-row:not(:hover):not(:focus-within) .pl-heading { opacity: 0.4; }
+  .pl-row:hover .pl-title, .pl-btn:focus-visible .pl-title { transform: translateX(12px); }
+}
+
+@media (max-width: 768px) {
+  .projects-title, .ig-title { font-size: 12.5vw; }
+  .pz-text { padding-bottom: 76px; gap: 12px; }
+  .pz-title { font-size: clamp(28px, 8.4vw, 44px); }
+  .pz-line { font-size: 15px; }
+  .btn { padding: 0 18px; }
+  .pz-panel-body { padding: 14px 16px; max-height: min(27vh, 300px); max-height: min(27svh, 300px); }
+  .desc, .spec dd { font-size: 15px; }
+  .spec > div { grid-template-columns: 1fr; row-gap: 2px; }
+  .pl-btn { grid-template-columns: auto minmax(0, 1fr) 44px; grid-template-areas: "num title icon" ". meta icon"; column-gap: 14px; row-gap: 8px; }
+  .pl-num { grid-area: num; }
+  .pl-title { grid-area: title; font-size: clamp(24px, 7vw, 36px); }
+  .pl-meta { grid-area: meta; text-align: left; white-space: normal; }
+  .pl-icon { grid-area: icon; }
+  .pl-detail { grid-template-columns: minmax(0, 1fr); padding-left: 0; gap: 20px; }
+  .pl-media { --pm-fs: 110px; }
+  .pl { padding-bottom: 80px; }
+}
+
+/* --- Instagram: contenido personal --------------------------------------- */
+.ig { border-top: 1px solid var(--line); padding: clamp(72px, 10vw, 140px) 0 clamp(80px, 9vw, 130px); }
+.ig-head { padding: 0 var(--gutter); margin-bottom: clamp(32px, 5vw, 64px); }
+.ig-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; margin-top: 24px; }
+.ig-phrase { font-size: clamp(20px, 2vw, 28px); font-weight: 400; line-height: 1.3; }
+.ig-handle {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-family: var(--font-label); font-weight: 600; font-size: 14px; letter-spacing: var(--track);
+  color: var(--accent);
+}
+/* Subrayado de acento que crece de izquierda a derecha (como el nav) */
+.ig-handle-t {
+  padding-bottom: 4px;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
+  transition: background-size .45s cubic-bezier(.65, 0, .35, 1);
+}
+.ig-handle:hover .ig-handle-t, .ig-handle:focus-visible .ig-handle-t { background-size: 100% 1px; }
+
+.ig-grid {
+  list-style: none; margin: 0; padding: 0 var(--gutter);
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.ig-item { display: block; min-width: 0; }
+.ig-card {
+  position: relative; display: block; aspect-ratio: 9 / 16;
+  overflow: hidden; border-radius: 12px;
+  background: var(--thumb);          /* mientras carga la imagen */
+}
+.ig-card img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  transition: transform .7s cubic-bezier(.16, 1, .3, 1);
+}
+/* Degradado oscuro suave abajo, con el título y la categoría */
+.ig-shade {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 72px 14px 14px;
+  display: flex; flex-direction: column; gap: 4px;
+  background: linear-gradient(to top, rgba(32, 31, 41, 0.88) 0%, rgba(32, 31, 41, 0.55) 55%, transparent 100%);   /* respaldo (--scrim es #201F29 en las dos paletas) */
+  background: linear-gradient(to top, color-mix(in srgb, var(--scrim) 88%, transparent) 0%, color-mix(in srgb, var(--scrim) 55%, transparent) 55%, transparent 100%);
+  pointer-events: none;
+}
+.ig-name { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.12; color: var(--block-ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.ig-cat { font-family: var(--font-label); font-weight: 600; font-size: 12px; line-height: 1.3; letter-spacing: var(--track); color: var(--accent-on-img); }
+.ig-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 30%; min-width: 44px; max-width: 64px; aspect-ratio: 1; border-radius: 50%;
+  background: var(--pill-bg);
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color .3s ease;
+}
+.ig-play svg { width: 40%; height: 40%; fill: var(--pill-ink); margin-left: 4%; transition: fill .3s ease; }
+.ig-card:hover .ig-play, .ig-card:focus-visible .ig-play { background: var(--pill-hover-bg); }
+.ig-card:hover .ig-play svg, .ig-card:focus-visible .ig-play svg { fill: var(--pill-hover-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .ig-card:hover img, .ig-card:focus-visible img { transform: scale(1.06); }
+}
+
+@media (max-width: 1279px) { .ig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ig-shade { padding: 56px 12px 12px; }
+  .ig-sub { margin-top: 16px; }
+}
+
+/* --- Titulares de sección nuevos (Más trabajos, Sobre mí, Hablemos): mismas letras con máscara que Proyectos e Instagram --- */
+.sec-head { margin-bottom: clamp(32px, 5vw, 64px); }
+.sec-title, .contact-title { font-family: var(--font-display); font-weight: 800; text-transform: lowercase; letter-spacing: -0.045em; line-height: 0.9; white-space: nowrap; }
+.sec-title { font-size: 10vw; }
+.sec-title .ln, .contact-title .ln { display: block; overflow: hidden; padding: 0.1em 0.06em 0.24em 0; margin-bottom: -0.16em; }
+.sec-title .ch, .contact-title .ch { display: inline-block; }
+
+/* Los anclas del menú dejan aire bajo la cabecera fija (el JS lee este valor para el offset de Lenis) */
+section[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
+
+/* --- Más trabajos --------------------------------------------------------- */
+.more { border-top: 1px solid var(--line); padding: clamp(72px, 10vw, 140px) var(--gutter) clamp(80px, 9vw, 130px); }
+.more-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.more-item { display: block; min-width: 0; }
+.more-card {
+  position: relative; display: block; height: 100%;
+  overflow: hidden; border-radius: 18px; padding: 12px;
+  background: var(--tint);   /* plano suave, sin marco (como los reels) */
+}
+.more-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: var(--thumb); }
+.more-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+.more-pill { left: 14px; bottom: 14px; }
+.more-card:hover .more-pill, .more-card:focus-visible .more-pill { background: var(--pill-hover-bg); color: var(--pill-hover-ink); }
+.more-body { display: block; padding: 20px 8px 10px; }
+.more-title { display: block; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.1; text-wrap: balance; transition: color .3s ease; }
+.more-card:hover .more-title, .more-card:focus-visible .more-title { color: var(--accent); }
+.more-text { display: block; margin-top: 12px; max-width: 46ch; font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+@media (hover: hover) and (pointer: fine) {
+  .more-card:hover .more-thumb img, .more-card:focus-visible .more-thumb img { transform: scale(1.04); }
+}
+
+/* --- Sobre mí ------------------------------------------------------------- */
+.about { border-top: 1px solid var(--line); padding: clamp(72px, 10vw, 140px) var(--gutter) clamp(80px, 9vw, 130px); }
+.about-main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: center; }   /* con retrato: el texto queda centrado respecto al retrato */
+.about-portrait { grid-column: 1 / span 5; margin: 0; }
+.portrait-ph {
+  aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden;
+  background: var(--thumb);
+  display: flex; align-items: center; justify-content: center;
+}
+.portrait-ph img { width: 100%; height: 100%; object-fit: cover; }
+.portrait-label, .about-name, .exp-kicker, .about-h {
+  font-family: var(--font-label); font-weight: 600; letter-spacing: var(--track);
+}
+.portrait-label { font-size: 14px; color: var(--block-ink); opacity: 0.8; text-align: center; }
+.about-name { margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+/* Sin retrato (figura oculta): el texto ocupa toda la rejilla, con la frase a la izquierda (columnas 1-7) y el párrafo desde la columna 8,
+   como el título y el texto de Destacado; por debajo de 1025px, una columna con ancho de lectura cómodo */
+.about-copy {
+  grid-column: 1 / -1; align-self: start;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: clamp(24px, 2.6vw, 36px);
+}
+.about-lead { grid-column: 1 / span 7; }
+.about-text { grid-column: 8 / -1; padding-top: .35em; }
+@media (max-width: 1024px) {
+  .about-copy { grid-template-columns: minmax(0, 1fr); }
+  .about-lead, .about-text { grid-column: 1 / -1; padding-top: 0; }
+  .about-lead { max-width: 18em; }
+}
+/* Con retrato (al quitar "hidden" de la figura): vuelve la composición de dos columnas, retrato a la izquierda y texto a la derecha */
+@media (min-width: 769px) {
+  .about-portrait:not([hidden]) + .about-copy { grid-column: 7 / -1; display: flex; flex-direction: column; align-self: center; }
+  .about-portrait:not([hidden]) + .about-copy .about-text { padding-top: 0; }
+}
+.about-lead { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.04em; font-size: clamp(32px, 4vw, 62px); line-height: 1.08; text-wrap: balance; }
+.about-text { max-width: 46ch; font-size: 19px; font-weight: 400; line-height: 1.6; color: var(--ink-soft); }
+
+.about-row {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 20px;
+  margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(28px, 3.4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+.about-cv { margin-top: clamp(64px, 9vw, 120px); }   /* CV oculto (atributo hidden en el HTML); su primer .about-row lleva la línea superior */
+.about-cv > .about-row:first-child { margin-top: 0; }
+.about-h { grid-column: 1 / span 4; font-size: 14px; line-height: 1.4; color: var(--label-ink); }
+.about-row-body { grid-column: 5 / -1; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.about-list { font-size: 19px; line-height: 1.5; }
+
+.exp { display: flex; flex-direction: column; gap: 8px; }
+.exp-kicker { font-size: 13px; line-height: 1.4; color: var(--label-ink); }
+.exp-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15; text-wrap: balance; }
+.exp-text { font-size: 17px; line-height: 1.6; color: var(--ink-soft); max-width: 52ch; }
+/* Experiencia destacada: bloque suave, sin marco */
+.exp-featured { padding: clamp(20px, 2.4vw, 32px); border-radius: 18px; background: var(--tint); gap: 10px; }
+.exp-featured .exp-title { font-size: clamp(24px, 2.4vw, 34px); }
+
+/* --- Contacto ------------------------------------------------------------- */
+.contact { padding: clamp(8px, 2vw, 24px) var(--gutter) clamp(56px, 7vw, 96px); }
+.contact-block {
+  background: var(--block); color: var(--block-ink);
+  border-radius: clamp(18px, 2.4vw, 32px);
+  padding: clamp(32px, 6vw, 96px) clamp(20px, 5vw, 80px);
+}
+.contact-block :focus-visible { outline-color: var(--block-ink); }
+.contact-title { font-size: 11vw; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px clamp(24px, 5vw, 80px); align-items: end; margin-top: clamp(32px, 5vw, 64px); }
+.contact-main { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; min-width: 0; }
+.contact-mail { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; font-size: clamp(18px, 2.4vw, 38px); line-height: 1.15; overflow-wrap: anywhere; transition: color .3s ease; }
+.contact-mail-t {
+  padding-bottom: 6px;
+  background: linear-gradient(var(--accent-on-img), var(--accent-on-img)) left bottom / 0 2px no-repeat;
+  transition: background-size .45s cubic-bezier(.65, 0, .35, 1);
+}
+.contact-mail:hover, .contact-mail:focus-visible { color: var(--accent-on-img); }
+.contact-mail:hover .contact-mail-t, .contact-mail:focus-visible .contact-mail-t { background-size: 100% 2px; }
+.contact-links { list-style: none; margin: 0; padding: 0; }
+.contact-links li + li { border-top: 1px solid rgba(245, 245, 245, 0.16); border-top: 1px solid color-mix(in srgb, var(--block-ink) 16%, transparent); }
+.cl {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px;
+  font-family: var(--font-label); font-weight: 600; font-size: 14px; letter-spacing: var(--track);
+  transition: color .3s ease;
+}
+.cl-val { text-align: right; letter-spacing: 0.04em; opacity: 0.8; transition: opacity .3s ease; }
+.cl:hover, .cl:focus-visible { color: var(--accent-on-img); }
+.cl:hover .cl-val, .cl:focus-visible .cl-val { opacity: 1; }
+.contact-cta span[aria-hidden] { display: inline-block; transition: transform .3s ease; }
+.contact-cta:hover span[aria-hidden], .contact-cta:focus-visible span[aria-hidden] { transform: translate(2px, -2px); }
+
+/* --- Pie de página -------------------------------------------------------- */
+.site-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px;
+  padding: 8px var(--gutter) 104px;   /* el espacio inferior deja libre el selector temporal de paleta (quitar con él) */
+  font-family: var(--font-label); font-weight: 600; font-size: 13px; letter-spacing: var(--track);
+  color: var(--ink-soft);
+}
+.to-top { display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px; transition: color .3s ease; }
+.to-top:hover, .to-top:focus-visible { color: var(--accent); }
+
+/* --- Estados iniciales de la animación (solo si GSAP está disponible) ---- */
+.js-anim [data-fade],
+.js-anim .name { visibility: hidden; }
+.js-anim .logo { opacity: 0; }
+
+/* --- Nav colapsada en botón "Menú" (≤ 960px: por debajo el nav completo no cabe) --- */
+@media (max-width: 960px) {
+  .header-bar { grid-template-columns: 1fr auto; }
+  .nav { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .menu-panel { display: flex; }
+}
+
+/* --- Móvil --------------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root { --gutter: 16px; --header-h: 64px; }
+
+  .header-bar { gap: 8px; }
+  .header-end { gap: 4px; }
+
+  .hero { min-height: 0; padding-bottom: 24px; gap: 16px; }
+
+  /* Título en dos líneas ("mi / portfolio"): .row desaparece del layout y "portfolio" ocupa el ancho útil;
+     las dos líneas comparten tamaño de fuente */
+  .name { margin-block: 8px 0.16em; font-size: calc((100vw - 2 * var(--gutter)) / var(--name-fit-m) * 0.99); font-size: calc(100cqw / var(--name-fit-m) * 0.99); }
+  .name .row { display: contents; }
+
+  /* Con el hero corto, el vídeo sube por encima del nombre mientras este se encoge: lo tapa en lugar de solaparse */
+  .featured { position: relative; z-index: 2; }
+  .video-panel { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+  .pill { left: 12px; bottom: 12px; padding: 0 16px; }
+
+  .featured-meta { grid-template-columns: 1fr; padding: 24px 0 80px; }
+  .kicker, .featured-title, .featured-text { grid-column: 1 / -1; }
+  .featured-text { font-size: 17px; }
+
+  .reels { padding-bottom: 80px; }
+
+  .sec-title { font-size: 10vw; }
+  .contact-title { font-size: 10.5vw; }
+  .more-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .more-text, .exp-text { font-size: 16px; }
+  .about-main { grid-template-columns: minmax(0, 1fr); }
+  .about-portrait, .about-copy { grid-column: 1 / -1; }
+  .about-text, .about-list { font-size: 17px; }
+  .about-row { grid-template-columns: minmax(0, 1fr); }
+  .about-h, .about-row-body { grid-column: 1 / -1; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .contact-mail { font-size: 4.7vw; }
+}
+
+/* Móvil estrecho: nombre y rol no caben en una línea; el separador se oculta y el rol baja a la segunda línea */
+@media (max-width: 600px) {
+  .label-sep { display: none; }
+  .label-role { display: block; }
+}
+
+/* ==========================================================================
+   SELECTOR DE VISTA DE PROYECTOS (Zoom | Lista) — TEMPORAL, quitar al elegir
+   (borrar también: bloque en index.html y bloque en js/main.js)
+   ========================================================================== */
+.palette-picker {
+  position: fixed; right: 16px; bottom: 16px; z-index: 80;   /* sobre el contenido, bajo la cabecera (100) y el menú móvil (90) */
+  display: flex; align-items: center;
+  padding: 0 6px 0 14px;
+  background: var(--bg);   /* opaco: sin backdrop-filter, para no re-desenfocar la escena en cada frame de scroll */
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-label); font-weight: 600;
+  color: var(--ink);
+}
+.pp-group { display: flex; align-items: center; }
+.pp-label { font-size: 12px; color: var(--ink-soft); margin-right: 4px; }
+.pp-btn {
+  min-width: 44px; min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; line-height: 1; letter-spacing: 0;
+  color: var(--ink-soft);
+}
+.pp-btn:hover, .pp-btn[aria-pressed="true"] { color: var(--ink); }
+.pp-txt { padding: 0 8px; }
+.pp-txt[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--accent); }
+
+@media (max-width: 768px) {
+  /* Un solo grupo y pequeño, pegado a la esquina; sin etiqueta (el grupo conserva su aria-label). El pie deja espacio libre debajo */
+  .palette-picker { right: 8px; bottom: 8px; padding: 0 4px; }
+  .pp-label { display: none; }
+  .pp-txt { padding: 0 10px; }
+}
+/* ===== fin SELECTOR — TEMPORAL ===== */
+
+/* --- Sin aspect-ratio (Safari < 15): las cajas con imagen absoluta no colapsan (truco del padding) --- */
+@supports not (aspect-ratio: 1) {
+  .ig-card::before, .more-thumb::before, .portrait-ph::before, .pl-media::before, .reel-thumb::before, .pl-preview::before { content: ""; display: block; }
+  .ig-card::before { padding-top: 177.78%; }
+  .more-thumb::before, .pl-media::before, .pl-preview::before { padding-top: 56.25%; }
+  .portrait-ph::before { padding-top: 125%; }
+  .reel-thumb::before { padding-top: 177.78%; }
+  .pl-preview-track { position: absolute; inset: 0; }   /* el alto lo da el ::before: sin esto las diapositivas miden 0 */
+  @media (max-width: 768px) { .video-panel::before { content: ""; display: block; padding-top: 56.25%; } }
+}
+
+/* --- Movimiento reducido: todo visible, sin transiciones ----------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .js-anim [data-fade], .js-anim .name { visibility: visible; }
+  .js-anim .logo { opacity: 1; }
+  .more-thumb img, .more-card:hover .more-thumb img { transform: none; }
+}
